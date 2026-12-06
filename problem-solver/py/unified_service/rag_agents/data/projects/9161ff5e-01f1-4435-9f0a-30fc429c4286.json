@@ -1,0 +1,60 @@
+{
+  "project_id": "9161ff5e-01f1-4435-9f0a-30fc429c4286",
+  "request": {
+    "task_description": "Пример кода для сверточной сети на TensorFlow",
+    "user_clarifications": {
+      "gpu_name": "5090",
+      "ram_gb": "128",
+      "language": "ru"
+    },
+    "chat_history": [
+      "Пример кода для сверточной сети на TensorFlow",
+      "gpu_name: 5090",
+      "ram_gb: 128",
+      "language: ru"
+    ]
+  },
+  "hardware": {
+    "cpu": "Generic x86_64",
+    "ram_gb": 128.0,
+    "gpu_name": "5090",
+    "gpu_count": 1,
+    "vram_gb": 0.0,
+    "os": "Linux",
+    "allow_cpu_offload": false
+  },
+  "requirements": null,
+  "clarification_questions": [
+    {
+      "field_name": "vram_gb",
+      "question": "Указан графический ускоритель, но объём видеопамяти (VRAM) равен 0 ГБ. Уточните объём VRAM или подтвердите запуск только на CPU.",
+      "importance": "critical",
+      "reason_rule_id": "RULE_GPU_VRAM_ZERO"
+    }
+  ],
+  "candidates": [],
+  "is_pipeline_viable": null,
+  "model_sets": [],
+  "rejected_reasons": [],
+  "deployment_plan": null,
+  "reflection": null,
+  "scs_code": null,
+  "warnings": [],
+  "trace": [
+    {
+      "agent": "RequirementsAnalyst",
+      "step": "analyze_requirements",
+      "details": "Обнаружены недостающие критичные сведения (3 шт.). Требуется уточнение у пользователя в чате.",
+      "candidates_count": 0,
+      "timestamp": "2026-12-06T18:34:38.228778+00:00"
+    },
+    {
+      "agent": "RequirementsAnalyst",
+      "step": "analyze_requirements",
+      "details": "Обнаружены недостающие критичные сведения (1 шт.). Требуется уточнение у пользователя в чате.",
+      "candidates_count": 0,
+      "timestamp": "2026-12-06T18:34:58.848450+00:00"
+    }
+  ],
+  "errors": []
+}

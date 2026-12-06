@@ -15,14 +15,35 @@ services:
       - ./problem-solver/py/unified_service:/app:delegated
       - unified-chroma-db:/app/chroma_db
     environment:
+      - OSTIS_API_URL=http://ostis-adapter:8090
+      - OSTIS_TIMEOUT=10.0
       - OLLAMA_BASE_URL=http://host.docker.internal:11434
-      - LLM_MODEL=Tinyllama 
+      - LLM_MODEL=Tinyllama
       - CHROMA_PERSIST_DIRECTORY=/app/chroma_db
       - SQLITE_DB_NAME=/app/unified_rag_app.db
       - LOG_LEVEL=INFO
     extra_hosts:
       - "host.docker.internal:host-gateway"
-    command: [ "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--reload" ]
+    command:
+      [
+        "uvicorn",
+        "main:app",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--reload",
+        "--reload-exclude",
+        "*.db",
+        "--reload-exclude",
+        "*.db-journal",
+        "--reload-exclude",
+        "*.sqlite3*",
+        "--reload-exclude",
+        "*.log",
+      ]
+    depends_on:
+      - ostis-adapter
     networks:
       - ostis-ann
     healthcheck:
@@ -32,6 +53,21 @@ services:
       retries: 3
       start_period: 40s
 
+  ostis-adapter:
+    build:
+      context: ./problem-solver/py/ostis_adapter
+      dockerfile: Dockerfile
+    container_name: ostis-ann-ostis-adapter
+    ports:
+      - "8090:8090"
+    environment:
+      - OSTIS_STORAGE_DIR=/data
+      - SC_MACHINE_URL=${SC_MACHINE_URL:-}
+    volumes:
+      - ostis_adapter_data:/data
+    networks:
+      - ostis-ann
+    restart: unless-stopped
 
   frontend:
     build:
@@ -151,9 +187,6 @@ services:
     networks:
       - ostis-ann
 
-
-
-
 #  web:
 #    image: ostis/sc-web:prerelease-0.8.0
 #    build:
@@ -225,13 +258,12 @@ services:
 #      - ostis-ann
 
 volumes:
-  # kb-binary: { }
+  ostis_adapter_data:
   unified-chroma-db:
     driver: local
   db-data: { }
   caddy_data:
   caddy_config:
-  # kb-binary: { }
 
 networks:
   ostis-ann: { }

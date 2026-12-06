@@ -16,7 +16,12 @@ from .db_utils import (
     list_sessions,
     get_structured_chat_history,
     delete_old_sessions,
-    delete_session
+    delete_session,
+    get_all_llm_models,
+    upsert_llm_model,
+    get_all_embedding_models,
+    upsert_embedding_model,
+    get_embedding_model_by_id
 )
 from .vector_store import (
     get_vectorstore,
@@ -46,6 +51,10 @@ __all__ = [
     "index_document",
     "delete_document_from_vectorstore",
     "search_documents",
-    "get_retriever"
+    "get_retriever",
+    "get_all_llm_models",
+    "upsert_llm_model",
+    "get_all_embedding_models",
+    "get_embedding_model_by_id",
+    "upsert_embedding_model"
 ]
-

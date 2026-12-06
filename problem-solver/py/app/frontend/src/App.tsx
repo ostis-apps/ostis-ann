@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -12,6 +11,7 @@ import Projects from "./pages/Projects";
 import CompareModels from "./pages/CompareModels";
 import Assistant from "./pages/Assistant";
 import Documentation from "./pages/Documentation";
+import ModelDetails from '@/pages/ModelDetails';
 
 const queryClient = new QueryClient();
 
@@ -25,6 +25,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/create" element={<CreateModel />} />
           <Route path="/models" element={<ModelLibrary />} />
+          <Route path="/models/:id" element={<ModelDetails />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/compare" element={<CompareModels />} />
           <Route path="/assistant" element={<Assistant />} />

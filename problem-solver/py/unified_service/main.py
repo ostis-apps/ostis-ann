@@ -14,10 +14,14 @@ import logging
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+import asyncio
+from routers.ostis_http_router import sync_cases_to_sc_machine
 
 from config import settings
+from routers import models_router
+from routers import rag_designer_router
 from utils import setup_logging
-from routers import health_router, documents_router, chat_router, dialogs_router
+from routers import health_router, documents_router, chat_router, dialogs_router, ostis_http_router
 
 # Setup logging
 setup_logging()
@@ -55,11 +59,14 @@ async def lifespan(app: FastAPI):
         await bootstrap_documents()
     except Exception as e:
         logger.error(f"Error during bootstrap documents: {e}")
-    
+
+    sync_task = asyncio.create_task(sync_cases_to_sc_machine())
     logger.info(f"{settings.app_name} is ready!")
     
     yield
-    
+
+    if not sync_task.done():
+        sync_task.cancel()
     logger.info(f"Shutting down {settings.app_name}...")
 
 
@@ -96,8 +103,12 @@ app.include_router(health_router)
 app.include_router(documents_router)
 app.include_router(chat_router)
 app.include_router(dialogs_router)
+app.include_router(models_router.router)
+app.include_router(rag_designer_router.router)
+app.include_router(ostis_http_router)
 
 logger.info("Routers registered successfully")
+
 
 
 if __name__ == "__main__":
@@ -112,4 +123,3 @@ if __name__ == "__main__":
         reload=settings.debug,
         log_level=settings.log_level.lower()
     )
-

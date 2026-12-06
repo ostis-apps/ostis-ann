@@ -35,19 +35,48 @@ export interface NeuralModelConfig {
   sampleCode: string;
 }
 
+
 export interface NeuralModel {
   id: string;
   name: string;
-  description: string;
-  type: string;
-  tags: string[];
-  accuracy: number;
-  parameterCount: number;
-  downloads: number;
+  type?: string;           // "Embedding", "LLM", "OCR", "VL"
+  description?: string;
+  tags?: string[];
+  parameterCount?: string | number; // Общее (size, parameters)
+  downloads?: number;
   stars?: number;
-  createdBy?: string;
-  createdAt: Date;
+  createdAt?: Date;
+
+  // Общие (Унифицированные) поля
+  country?: string;
+  family?: string;         // Разработчик / Семейство
+  releaseDate?: string;
+  rating?: string;         // Универсальный рейтинг (Топ, Elo, Rank)
+  hardwareRequirements?: string; 
+  license?: string;
+  link?: string;           
+
+  // Специфичные для Embedding
+  mtebScore?: string;
+  dimension?: string;
+
+  // Специфичные для LLM и VL
+  contextWindow?: string;  
+  multilingual?: string;   
+  architecture?: string;
+  benchmarks?: string;
+
+  // Специфичные для OCR
+  ned?: string;
+  teds?: string;
+
+  // Специфичные для VL (Vision-Language)
+  applicationSpecifics?: string; // Специализация (документы, графики, общая)
+  visionEncoder?: string;        // Визуальный энкодер (например, CLIP)
+  economics?: string;            // Стоимость или модель монетизации
 }
+
+
 
 export interface NeuralModelComparison {
   id: string;

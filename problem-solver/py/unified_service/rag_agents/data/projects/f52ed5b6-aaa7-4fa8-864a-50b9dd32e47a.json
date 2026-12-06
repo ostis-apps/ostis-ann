@@ -1,0 +1,64 @@
+{
+  "project_id": "f52ed5b6-aaa7-4fa8-864a-50b9dd32e47a",
+  "request": {
+    "task_description": "Нужен корпоративный ассистент для поиска по базе файлов компании.",
+    "user_clarifications": {},
+    "chat_history": [
+      "Нужен корпоративный ассистент для поиска по базе файлов компании."
+    ]
+  },
+  "hardware": {
+    "cpu": "Generic x86_64",
+    "ram_gb": 0.0,
+    "gpu_name": null,
+    "gpu_count": 0,
+    "vram_gb": 0.0,
+    "os": "Linux",
+    "allow_cpu_offload": false
+  },
+  "requirements": null,
+  "clarification_questions": [
+    {
+      "field_name": "gpu_name",
+      "question": "Не указана видеокарта и не подтверждён допустимый запуск на CPU. Укажите модель и объём VRAM GPU либо разрешите CPU-режим.",
+      "importance": "critical",
+      "reason_rule_id": "RULE_NO_ACCELERATOR"
+    },
+    {
+      "field_name": "ram_gb",
+      "question": "Укажите объём системной оперативной памяти (RAM) сервера в ГБ (например: 64 ГБ RAM).",
+      "importance": "critical",
+      "reason_rule_id": "RULE_MISSING_SYSTEM_RAM"
+    },
+    {
+      "field_name": "language",
+      "question": "Уточните целевой язык документов и ответов ассистента (например: русский или английский).",
+      "importance": "critical",
+      "reason_rule_id": "RULE_MISSING_LANGUAGE"
+    },
+    {
+      "field_name": "domain",
+      "question": "Укажите предметную область документов (общая, техническая документация, разработка кода или медицина).",
+      "importance": "critical",
+      "reason_rule_id": "RULE_MISSING_DOMAIN"
+    }
+  ],
+  "candidates": [],
+  "is_pipeline_viable": null,
+  "model_sets": [],
+  "rejected_reasons": [],
+  "deployment_plan": null,
+  "reflection": null,
+  "scs_code": null,
+  "warnings": [],
+  "trace": [
+    {
+      "agent": "RequirementsAnalyst",
+      "step": "analyze_requirements",
+      "details": "Обнаружены недостающие критичные сведения (4 шт.). Требуется уточнение у пользователя в чате.",
+      "candidates_count": 0,
+      "timestamp": "2026-11-26T18:55:01.847240+00:00"
+    }
+  ],
+  "errors": []
+}

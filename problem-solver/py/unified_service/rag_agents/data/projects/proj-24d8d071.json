@@ -1,0 +1,1341 @@
+{
+  "project_id": "proj-24d8d071",
+  "request": {
+    "task_description": "Мне нужен контур, который можно запустить на видеокарте RTX3060 на немецком языке для кода",
+    "user_clarifications": {}
+  },
+  "hardware": {
+    "cpu": "AMD Ryzen 9 9950X",
+    "ram_gb": 32.0,
+    "gpu_name": "RTX 5090",
+    "gpu_count": 1,
+    "vram_gb": 16.0,
+    "os": "Windows 12",
+    "allow_cpu_offload": true
+  },
+  "requirements": {
+    "language": "de",
+    "domain": "code",
+    "max_context_length": 8192,
+    "privacy_required": true,
+    "parallel_sessions": 1,
+    "priority_quality": 3,
+    "priority_speed": 3,
+    "priority_memory": 4,
+    "allow_cpu_offload": true,
+    "warnings": [
+      "Объём VRAM (16.0 ГБ) отличается от спецификации RTX 5090 (32.0 ГБ)."
+    ]
+  },
+  "clarification_questions": [],
+  "catalog_version": "2026.11.1",
+  "candidates": [
+    {
+      "model_id": "DeepNarra/Paham-Experimental",
+      "name": "Paham-Experimental",
+      "organization": "DeepNarra",
+      "role": "llm",
+      "license": "apache-2.0",
+      "languages": [
+        "multilingual"
+      ],
+      "context_length": {
+        "value": 2097152,
+        "source": "https://huggingface.co/DeepNarra/Paham-Experimental/blob/main/config.json",
+        "status": "declared"
+      },
+      "parameters_count_b": {
+        "value": null,
+        "source": "https://huggingface.co/DeepNarra/Paham-Experimental",
+        "status": "unknown"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "FP16"
+      ],
+      "compatible_engines": [
+        "llama.cpp",
+        "sglang",
+        "vllm"
+      ],
+      "quality_score": null,
+      "specialization": "Hugging Face (text-generation)",
+      "domain_match": false,
+      "warnings": [
+        "данные о количестве параметров не указаны в карточке модели"
+      ],
+      "source_url": "https://huggingface.co/DeepNarra/Paham-Experimental"
+    },
+    {
+      "model_id": "shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-12.8GB",
+      "name": "Inkling-2-Mini-LookAtMyQuant-12.8GB",
+      "organization": "shinmegamiboson",
+      "role": "llm",
+      "license": "unknown",
+      "languages": [
+        "multilingual"
+      ],
+      "context_length": {
+        "value": 1048576,
+        "source": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-12.8GB/blob/main/config.json",
+        "status": "declared"
+      },
+      "parameters_count_b": {
+        "value": null,
+        "source": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-12.8GB",
+        "status": "unknown"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors"
+      ],
+      "supported_quantizations": [
+        "FP16"
+      ],
+      "compatible_engines": [
+        "sglang",
+        "vllm"
+      ],
+      "quality_score": null,
+      "specialization": "Hugging Face (text-generation)",
+      "domain_match": false,
+      "warnings": [
+        "данные о количестве параметров не указаны в карточке модели"
+      ],
+      "source_url": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-12.8GB"
+    },
+    {
+      "model_id": "shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-8.9GB",
+      "name": "Inkling-2-Mini-LookAtMyQuant-8.9GB",
+      "organization": "shinmegamiboson",
+      "role": "llm",
+      "license": "unknown",
+      "languages": [
+        "multilingual"
+      ],
+      "context_length": {
+        "value": 1048576,
+        "source": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-8.9GB/blob/main/config.json",
+        "status": "declared"
+      },
+      "parameters_count_b": {
+        "value": null,
+        "source": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-8.9GB",
+        "status": "unknown"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors"
+      ],
+      "supported_quantizations": [
+        "FP16"
+      ],
+      "compatible_engines": [
+        "sglang",
+        "vllm"
+      ],
+      "quality_score": null,
+      "specialization": "Hugging Face (text-generation)",
+      "domain_match": false,
+      "warnings": [
+        "данные о количестве параметров не указаны в карточке модели"
+      ],
+      "source_url": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-8.9GB"
+    },
+    {
+      "model_id": "shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-11.2GB",
+      "name": "Inkling-2-Mini-LookAtMyQuant-11.2GB",
+      "organization": "shinmegamiboson",
+      "role": "llm",
+      "license": "unknown",
+      "languages": [
+        "multilingual"
+      ],
+      "context_length": {
+        "value": 1048576,
+        "source": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-11.2GB/blob/main/config.json",
+        "status": "declared"
+      },
+      "parameters_count_b": {
+        "value": null,
+        "source": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-11.2GB",
+        "status": "unknown"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors"
+      ],
+      "supported_quantizations": [
+        "FP16"
+      ],
+      "compatible_engines": [
+        "sglang",
+        "vllm"
+      ],
+      "quality_score": null,
+      "specialization": "Hugging Face (text-generation)",
+      "domain_match": false,
+      "warnings": [
+        "данные о количестве параметров не указаны в карточке модели"
+      ],
+      "source_url": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-11.2GB"
+    },
+    {
+      "model_id": "OceanLabs/Ocean-3.7B-coding",
+      "name": "Ocean-3.7B-coding",
+      "organization": "OceanLabs",
+      "role": "llm",
+      "license": "apache-2.0",
+      "languages": [
+        "multilingual"
+      ],
+      "context_length": {
+        "value": 524288,
+        "source": "https://huggingface.co/OceanLabs/Ocean-3.7B-coding/blob/main/config.json",
+        "status": "declared"
+      },
+      "parameters_count_b": {
+        "value": 3.7,
+        "source": "https://huggingface.co/OceanLabs/Ocean-3.7B-coding",
+        "status": "declared"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors"
+      ],
+      "supported_quantizations": [
+        "FP16"
+      ],
+      "compatible_engines": [
+        "sglang",
+        "vllm"
+      ],
+      "quality_score": null,
+      "specialization": "Hugging Face (text-generation)",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/OceanLabs/Ocean-3.7B-coding"
+    },
+    {
+      "model_id": "masahiroid/Qwen3.8-27B-Pyrite-2bit-MLX",
+      "name": "Qwen3.8-27B-Pyrite-2bit-MLX",
+      "organization": "masahiroid",
+      "role": "llm",
+      "license": "apache-2.0",
+      "languages": [
+        "multilingual"
+      ],
+      "context_length": {
+        "value": 262144,
+        "source": "https://huggingface.co/masahiroid/Qwen3.8-27B-Pyrite-2bit-MLX/blob/main/config.json",
+        "status": "declared"
+      },
+      "parameters_count_b": {
+        "value": 27.0,
+        "source": "https://huggingface.co/masahiroid/Qwen3.8-27B-Pyrite-2bit-MLX",
+        "status": "declared"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors"
+      ],
+      "supported_quantizations": [
+        "FP16"
+      ],
+      "compatible_engines": [
+        "sglang",
+        "vllm"
+      ],
+      "quality_score": null,
+      "specialization": "Hugging Face (text-generation)",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/masahiroid/Qwen3.8-27B-Pyrite-2bit-MLX"
+    },
+    {
+      "model_id": "microsoft/Phi-3.5-mini-instruct",
+      "name": "Phi-3.5-mini-instruct",
+      "organization": "microsoft",
+      "role": "llm",
+      "license": "mit",
+      "languages": [
+        "multilingual"
+      ],
+      "context_length": {
+        "value": 131072,
+        "source": "https://huggingface.co/microsoft/Phi-3.5-mini-instruct/blob/main/config.json",
+        "status": "declared"
+      },
+      "parameters_count_b": {
+        "value": null,
+        "source": "https://huggingface.co/microsoft/Phi-3.5-mini-instruct",
+        "status": "unknown"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors"
+      ],
+      "supported_quantizations": [
+        "FP16"
+      ],
+      "compatible_engines": [
+        "sglang",
+        "vllm"
+      ],
+      "quality_score": null,
+      "specialization": "Hugging Face (text-generation)",
+      "domain_match": false,
+      "warnings": [
+        "данные о количестве параметров не указаны в карточке модели"
+      ],
+      "source_url": "https://huggingface.co/microsoft/Phi-3.5-mini-instruct"
+    },
+    {
+      "model_id": "unsloth/Phi-4-mini-instruct-GGUF",
+      "name": "Phi-4-mini-instruct-GGUF",
+      "organization": "unsloth",
+      "role": "llm",
+      "license": "mit",
+      "languages": [
+        "multilingual"
+      ],
+      "context_length": {
+        "value": 131072,
+        "source": "https://huggingface.co/unsloth/Phi-4-mini-instruct-GGUF/blob/main/config.json",
+        "status": "declared"
+      },
+      "parameters_count_b": {
+        "value": null,
+        "source": "https://huggingface.co/unsloth/Phi-4-mini-instruct-GGUF",
+        "status": "unknown"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "FP16"
+      ],
+      "compatible_engines": [
+        "llama.cpp",
+        "sglang",
+        "vllm"
+      ],
+      "quality_score": null,
+      "specialization": "Hugging Face (text-generation)",
+      "domain_match": false,
+      "warnings": [
+        "данные о количестве параметров не указаны в карточке модели"
+      ],
+      "source_url": "https://huggingface.co/unsloth/Phi-4-mini-instruct-GGUF"
+    },
+    {
+      "model_id": "sag-uniroma2/FrameLlama-3.1-8B-Instruct-FN17-Urdu",
+      "name": "FrameLlama-3.1-8B-Instruct-FN17-Urdu",
+      "organization": "sag-uniroma2",
+      "role": "llm",
+      "license": "llama3.1",
+      "languages": [
+        "multilingual"
+      ],
+      "context_length": {
+        "value": 131072,
+        "source": "https://huggingface.co/sag-uniroma2/FrameLlama-3.1-8B-Instruct-FN17-Urdu/blob/main/config.json",
+        "status": "declared"
+      },
+      "parameters_count_b": {
+        "value": 8.0,
+        "source": "https://huggingface.co/sag-uniroma2/FrameLlama-3.1-8B-Instruct-FN17-Urdu",
+        "status": "declared"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors"
+      ],
+      "supported_quantizations": [
+        "FP16"
+      ],
+      "compatible_engines": [
+        "sglang",
+        "vllm"
+      ],
+      "quality_score": null,
+      "specialization": "Hugging Face (text-generation)",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/sag-uniroma2/FrameLlama-3.1-8B-Instruct-FN17-Urdu"
+    },
+    {
+      "model_id": "sag-uniroma2/FrameLlama-3.1-8B-Instruct-FN17-Italian",
+      "name": "FrameLlama-3.1-8B-Instruct-FN17-Italian",
+      "organization": "sag-uniroma2",
+      "role": "llm",
+      "license": "llama3.1",
+      "languages": [
+        "multilingual"
+      ],
+      "context_length": {
+        "value": 131072,
+        "source": "https://huggingface.co/sag-uniroma2/FrameLlama-3.1-8B-Instruct-FN17-Italian/blob/main/config.json",
+        "status": "declared"
+      },
+      "parameters_count_b": {
+        "value": 8.0,
+        "source": "https://huggingface.co/sag-uniroma2/FrameLlama-3.1-8B-Instruct-FN17-Italian",
+        "status": "declared"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors"
+      ],
+      "supported_quantizations": [
+        "FP16"
+      ],
+      "compatible_engines": [
+        "sglang",
+        "vllm"
+      ],
+      "quality_score": null,
+      "specialization": "Hugging Face (text-generation)",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/sag-uniroma2/FrameLlama-3.1-8B-Instruct-FN17-Italian"
+    },
+    {
+      "model_id": "sag-uniroma2/FrameLLaMA-3.1-8B-Instruct-FN17-Multilingual-Matched",
+      "name": "FrameLLaMA-3.1-8B-Instruct-FN17-Multilingual-Matched",
+      "organization": "sag-uniroma2",
+      "role": "llm",
+      "license": "llama3.1",
+      "languages": [
+        "multilingual"
+      ],
+      "context_length": {
+        "value": 131072,
+        "source": "https://huggingface.co/sag-uniroma2/FrameLLaMA-3.1-8B-Instruct-FN17-Multilingual-Matched/blob/main/config.json",
+        "status": "declared"
+      },
+      "parameters_count_b": {
+        "value": 8.0,
+        "source": "https://huggingface.co/sag-uniroma2/FrameLLaMA-3.1-8B-Instruct-FN17-Multilingual-Matched",
+        "status": "declared"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors"
+      ],
+      "supported_quantizations": [
+        "FP16"
+      ],
+      "compatible_engines": [
+        "sglang",
+        "vllm"
+      ],
+      "quality_score": null,
+      "specialization": "Hugging Face (text-generation)",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/sag-uniroma2/FrameLLaMA-3.1-8B-Instruct-FN17-Multilingual-Matched"
+    },
+    {
+      "model_id": "swiss-ai/Apertus-8B-Instruct-2509",
+      "name": "Apertus-8B-Instruct-2509",
+      "organization": "swiss-ai",
+      "role": "llm",
+      "license": "apache-2.0",
+      "languages": [
+        "multilingual"
+      ],
+      "context_length": {
+        "value": 65536,
+        "source": "https://huggingface.co/swiss-ai/Apertus-8B-Instruct-2509/blob/main/config.json",
+        "status": "declared"
+      },
+      "parameters_count_b": {
+        "value": 8.0,
+        "source": "https://huggingface.co/swiss-ai/Apertus-8B-Instruct-2509",
+        "status": "declared"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors"
+      ],
+      "supported_quantizations": [
+        "FP16"
+      ],
+      "compatible_engines": [
+        "sglang",
+        "vllm"
+      ],
+      "quality_score": null,
+      "specialization": "Hugging Face (text-generation)",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/swiss-ai/Apertus-8B-Instruct-2509"
+    },
+    {
+      "model_id": "MongoDB/voyage-4-nano",
+      "name": "voyage-4-nano",
+      "organization": "MongoDB",
+      "role": "llm",
+      "license": "apache-2.0",
+      "languages": [
+        "multilingual"
+      ],
+      "context_length": {
+        "value": 40960,
+        "source": "https://huggingface.co/MongoDB/voyage-4-nano/blob/main/config.json",
+        "status": "declared"
+      },
+      "parameters_count_b": {
+        "value": null,
+        "source": "https://huggingface.co/MongoDB/voyage-4-nano",
+        "status": "unknown"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors"
+      ],
+      "supported_quantizations": [
+        "FP16"
+      ],
+      "compatible_engines": [
+        "sglang",
+        "tei",
+        "vllm"
+      ],
+      "quality_score": null,
+      "specialization": "Hugging Face (text-generation)",
+      "domain_match": false,
+      "warnings": [
+        "данные о количестве параметров не указаны в карточке модели"
+      ],
+      "source_url": "https://huggingface.co/MongoDB/voyage-4-nano"
+    },
+    {
+      "model_id": "MarkusMarrei/slovo-4b",
+      "name": "slovo-4b",
+      "organization": "MarkusMarrei",
+      "role": "llm",
+      "license": "apache-2.0",
+      "languages": [
+        "multilingual"
+      ],
+      "context_length": {
+        "value": 40960,
+        "source": "https://huggingface.co/MarkusMarrei/slovo-4b/blob/main/config.json",
+        "status": "declared"
+      },
+      "parameters_count_b": {
+        "value": 4.0,
+        "source": "https://huggingface.co/MarkusMarrei/slovo-4b",
+        "status": "declared"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors"
+      ],
+      "supported_quantizations": [
+        "FP16"
+      ],
+      "compatible_engines": [
+        "sglang",
+        "vllm"
+      ],
+      "quality_score": null,
+      "specialization": "Hugging Face (text-generation)",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/MarkusMarrei/slovo-4b"
+    },
+    {
+      "model_id": "jinaai/jina-embeddings-v5-omni-small",
+      "name": "jina-embeddings-v5-omni-small",
+      "organization": "jinaai",
+      "role": "embedding",
+      "license": "cc-by-nc-4.0",
+      "languages": [
+        "multilingual"
+      ],
+      "context_length": {
+        "value": 32768,
+        "source": "https://huggingface.co/jinaai/jina-embeddings-v5-omni-small/blob/main/config.json",
+        "status": "declared"
+      },
+      "parameters_count_b": {
+        "value": null,
+        "source": "https://huggingface.co/jinaai/jina-embeddings-v5-omni-small",
+        "status": "unknown"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors"
+      ],
+      "supported_quantizations": [
+        "FP16"
+      ],
+      "compatible_engines": [
+        "tei",
+        "vllm"
+      ],
+      "quality_score": null,
+      "specialization": "Hugging Face (feature-extraction)",
+      "domain_match": false,
+      "warnings": [
+        "данные о количестве параметров не указаны в карточке модели"
+      ],
+      "source_url": "https://huggingface.co/jinaai/jina-embeddings-v5-omni-small"
+    },
+    {
+      "model_id": "coreai-community/Granite-Embedding-97M-Multilingual-R2-CoreAI",
+      "name": "Granite-Embedding-97M-Multilingual-R2-CoreAI",
+      "organization": "coreai-community",
+      "role": "embedding",
+      "license": "apache-2.0",
+      "languages": [
+        "multilingual"
+      ],
+      "context_length": {
+        "value": 32768,
+        "source": "https://huggingface.co/coreai-community/Granite-Embedding-97M-Multilingual-R2-CoreAI/blob/main/config.json",
+        "status": "declared"
+      },
+      "parameters_count_b": {
+        "value": 0.097,
+        "source": "https://huggingface.co/coreai-community/Granite-Embedding-97M-Multilingual-R2-CoreAI",
+        "status": "declared"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors"
+      ],
+      "supported_quantizations": [
+        "FP16"
+      ],
+      "compatible_engines": [
+        "tei"
+      ],
+      "quality_score": null,
+      "specialization": "Hugging Face (feature-extraction)",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/coreai-community/Granite-Embedding-97M-Multilingual-R2-CoreAI"
+    },
+    {
+      "model_id": "luluw/NandiBERT-450M-49k-en-ne-trim",
+      "name": "NandiBERT-450M-49k-en-ne-trim",
+      "organization": "luluw",
+      "role": "embedding",
+      "license": "apache-2.0",
+      "languages": [
+        "multilingual"
+      ],
+      "context_length": {
+        "value": 32768,
+        "source": "https://huggingface.co/luluw/NandiBERT-450M-49k-en-ne-trim/blob/main/config.json",
+        "status": "declared"
+      },
+      "parameters_count_b": {
+        "value": 0.45,
+        "source": "https://huggingface.co/luluw/NandiBERT-450M-49k-en-ne-trim",
+        "status": "declared"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors"
+      ],
+      "supported_quantizations": [
+        "FP16"
+      ],
+      "compatible_engines": [
+        "tei"
+      ],
+      "quality_score": null,
+      "specialization": "Hugging Face (feature-extraction)",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/luluw/NandiBERT-450M-49k-en-ne-trim"
+    },
+    {
+      "model_id": "nvidia/Nemotron-3.5-Rerank-8B-BF16",
+      "name": "Nemotron-3.5-Rerank-8B-BF16",
+      "organization": "nvidia",
+      "role": "reranker",
+      "license": "other",
+      "languages": [
+        "multilingual"
+      ],
+      "context_length": {
+        "value": 262144,
+        "source": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-BF16/blob/main/config.json",
+        "status": "declared"
+      },
+      "parameters_count_b": {
+        "value": 8.0,
+        "source": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-BF16",
+        "status": "declared"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors"
+      ],
+      "supported_quantizations": [
+        "FP16"
+      ],
+      "compatible_engines": [
+        "tei",
+        "vllm"
+      ],
+      "quality_score": null,
+      "specialization": "Hugging Face (text-classification)",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-BF16"
+    },
+    {
+      "model_id": "nokkela-ai/bge-reranker-v2-m3",
+      "name": "bge-reranker-v2-m3",
+      "organization": "nokkela-ai",
+      "role": "reranker",
+      "license": "apache-2.0",
+      "languages": [
+        "multilingual"
+      ],
+      "context_length": {
+        "value": 8194,
+        "source": "https://huggingface.co/nokkela-ai/bge-reranker-v2-m3/blob/main/config.json",
+        "status": "declared"
+      },
+      "parameters_count_b": {
+        "value": null,
+        "source": "https://huggingface.co/nokkela-ai/bge-reranker-v2-m3",
+        "status": "unknown"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors"
+      ],
+      "supported_quantizations": [
+        "FP16"
+      ],
+      "compatible_engines": [
+        "tei"
+      ],
+      "quality_score": null,
+      "specialization": "Hugging Face (text-classification)",
+      "domain_match": false,
+      "warnings": [
+        "данные о количестве параметров не указаны в карточке модели"
+      ],
+      "source_url": "https://huggingface.co/nokkela-ai/bge-reranker-v2-m3"
+    },
+    {
+      "model_id": "BAAI/bge-reranker-v2.5-gemma2-lightweight",
+      "name": "bge-reranker-v2.5-gemma2-lightweight",
+      "organization": "BAAI",
+      "role": "reranker",
+      "license": "gemma",
+      "languages": [
+        "multilingual"
+      ],
+      "context_length": {
+        "value": 8192,
+        "source": "https://huggingface.co/BAAI/bge-reranker-v2.5-gemma2-lightweight/blob/main/config.json",
+        "status": "declared"
+      },
+      "parameters_count_b": {
+        "value": null,
+        "source": "https://huggingface.co/BAAI/bge-reranker-v2.5-gemma2-lightweight",
+        "status": "unknown"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors"
+      ],
+      "supported_quantizations": [
+        "FP16"
+      ],
+      "compatible_engines": [
+        "tei"
+      ],
+      "quality_score": null,
+      "specialization": "Hugging Face (text-classification)",
+      "domain_match": false,
+      "warnings": [
+        "данные о количестве параметров не указаны в карточке модели"
+      ],
+      "source_url": "https://huggingface.co/BAAI/bge-reranker-v2.5-gemma2-lightweight"
+    },
+    {
+      "model_id": "Horizon-Labs/multilingual-reranker-small",
+      "name": "multilingual-reranker-small",
+      "organization": "Horizon-Labs",
+      "role": "reranker",
+      "license": "apache-2.0",
+      "languages": [
+        "multilingual"
+      ],
+      "context_length": {
+        "value": 8192,
+        "source": "https://huggingface.co/Horizon-Labs/multilingual-reranker-small/blob/main/config.json",
+        "status": "declared"
+      },
+      "parameters_count_b": {
+        "value": null,
+        "source": "https://huggingface.co/Horizon-Labs/multilingual-reranker-small",
+        "status": "unknown"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors"
+      ],
+      "supported_quantizations": [
+        "FP16"
+      ],
+      "compatible_engines": [
+        "tei"
+      ],
+      "quality_score": null,
+      "specialization": "Hugging Face (text-classification)",
+      "domain_match": false,
+      "warnings": [
+        "данные о количестве параметров не указаны в карточке модели"
+      ],
+      "source_url": "https://huggingface.co/Horizon-Labs/multilingual-reranker-small"
+    },
+    {
+      "model_id": "BAAI/bge-reranker-v2-minicpm-layerwise",
+      "name": "bge-reranker-v2-minicpm-layerwise",
+      "organization": "BAAI",
+      "role": "reranker",
+      "license": "apache-2.0",
+      "languages": [
+        "multilingual"
+      ],
+      "context_length": {
+        "value": 2048,
+        "source": "https://huggingface.co/BAAI/bge-reranker-v2-minicpm-layerwise/blob/main/config.json",
+        "status": "declared"
+      },
+      "parameters_count_b": {
+        "value": null,
+        "source": "https://huggingface.co/BAAI/bge-reranker-v2-minicpm-layerwise",
+        "status": "unknown"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors"
+      ],
+      "supported_quantizations": [
+        "FP16"
+      ],
+      "compatible_engines": [
+        "tei"
+      ],
+      "quality_score": null,
+      "specialization": "Hugging Face (text-classification)",
+      "domain_match": false,
+      "warnings": [
+        "данные о количестве параметров не указаны в карточке модели"
+      ],
+      "source_url": "https://huggingface.co/BAAI/bge-reranker-v2-minicpm-layerwise"
+    }
+  ],
+  "is_pipeline_viable": true,
+  "model_sets": [
+    {
+      "set_name": "Primary_Quality",
+      "llm": {
+        "model_id": "DeepNarra/Paham-Experimental",
+        "name": "Paham-Experimental",
+        "organization": "DeepNarra",
+        "role": "llm",
+        "license": "apache-2.0",
+        "languages": [
+          "multilingual"
+        ],
+        "context_length": {
+          "value": 2097152,
+          "source": "https://huggingface.co/DeepNarra/Paham-Experimental/blob/main/config.json",
+          "status": "declared"
+        },
+        "parameters_count_b": {
+          "value": null,
+          "source": "https://huggingface.co/DeepNarra/Paham-Experimental",
+          "status": "unknown"
+        },
+        "active_parameters_count_b": null,
+        "embedding_dimension": null,
+        "is_local_compatible": true,
+        "is_context_sufficient": true,
+        "supported_formats": [
+          "safetensors",
+          "gguf"
+        ],
+        "supported_quantizations": [
+          "FP16"
+        ],
+        "compatible_engines": [
+          "llama.cpp",
+          "sglang",
+          "vllm"
+        ],
+        "quality_score": null,
+        "specialization": "Hugging Face (text-generation)",
+        "domain_match": false,
+        "warnings": [
+          "данные о количестве параметров не указаны в карточке модели"
+        ],
+        "source_url": "https://huggingface.co/DeepNarra/Paham-Experimental"
+      },
+      "embedding": {
+        "model_id": "jinaai/jina-embeddings-v5-omni-small",
+        "name": "jina-embeddings-v5-omni-small",
+        "organization": "jinaai",
+        "role": "embedding",
+        "license": "cc-by-nc-4.0",
+        "languages": [
+          "multilingual"
+        ],
+        "context_length": {
+          "value": 32768,
+          "source": "https://huggingface.co/jinaai/jina-embeddings-v5-omni-small/blob/main/config.json",
+          "status": "declared"
+        },
+        "parameters_count_b": {
+          "value": null,
+          "source": "https://huggingface.co/jinaai/jina-embeddings-v5-omni-small",
+          "status": "unknown"
+        },
+        "active_parameters_count_b": null,
+        "embedding_dimension": null,
+        "is_local_compatible": true,
+        "is_context_sufficient": true,
+        "supported_formats": [
+          "safetensors"
+        ],
+        "supported_quantizations": [
+          "FP16"
+        ],
+        "compatible_engines": [
+          "tei",
+          "vllm"
+        ],
+        "quality_score": null,
+        "specialization": "Hugging Face (feature-extraction)",
+        "domain_match": false,
+        "warnings": [
+          "данные о количестве параметров не указаны в карточке модели"
+        ],
+        "source_url": "https://huggingface.co/jinaai/jina-embeddings-v5-omni-small"
+      },
+      "reranker": {
+        "model_id": "nokkela-ai/bge-reranker-v2-m3",
+        "name": "bge-reranker-v2-m3",
+        "organization": "nokkela-ai",
+        "role": "reranker",
+        "license": "apache-2.0",
+        "languages": [
+          "multilingual"
+        ],
+        "context_length": {
+          "value": 8194,
+          "source": "https://huggingface.co/nokkela-ai/bge-reranker-v2-m3/blob/main/config.json",
+          "status": "declared"
+        },
+        "parameters_count_b": {
+          "value": null,
+          "source": "https://huggingface.co/nokkela-ai/bge-reranker-v2-m3",
+          "status": "unknown"
+        },
+        "active_parameters_count_b": null,
+        "embedding_dimension": null,
+        "is_local_compatible": true,
+        "is_context_sufficient": true,
+        "supported_formats": [
+          "safetensors"
+        ],
+        "supported_quantizations": [
+          "FP16"
+        ],
+        "compatible_engines": [
+          "tei"
+        ],
+        "quality_score": null,
+        "specialization": "Hugging Face (text-classification)",
+        "domain_match": false,
+        "warnings": [
+          "данные о количестве параметров не указаны в карточке модели"
+        ],
+        "source_url": "https://huggingface.co/nokkela-ai/bge-reranker-v2-m3"
+      },
+      "estimated_total_vram_gb": 0.0,
+      "rationale": "Основная конфигурация максимального качества в пределах лимита (0.00 ГБ при ресурсах VRAM=16.0 ГБ, RAM=32.0 ГБ)."
+    },
+    {
+      "set_name": "Economic_Memory",
+      "llm": {
+        "model_id": "DeepNarra/Paham-Experimental",
+        "name": "Paham-Experimental",
+        "organization": "DeepNarra",
+        "role": "llm",
+        "license": "apache-2.0",
+        "languages": [
+          "multilingual"
+        ],
+        "context_length": {
+          "value": 2097152,
+          "source": "https://huggingface.co/DeepNarra/Paham-Experimental/blob/main/config.json",
+          "status": "declared"
+        },
+        "parameters_count_b": {
+          "value": null,
+          "source": "https://huggingface.co/DeepNarra/Paham-Experimental",
+          "status": "unknown"
+        },
+        "active_parameters_count_b": null,
+        "embedding_dimension": null,
+        "is_local_compatible": true,
+        "is_context_sufficient": true,
+        "supported_formats": [
+          "safetensors",
+          "gguf"
+        ],
+        "supported_quantizations": [
+          "FP16"
+        ],
+        "compatible_engines": [
+          "llama.cpp",
+          "sglang",
+          "vllm"
+        ],
+        "quality_score": null,
+        "specialization": "Hugging Face (text-generation)",
+        "domain_match": false,
+        "warnings": [
+          "данные о количестве параметров не указаны в карточке модели"
+        ],
+        "source_url": "https://huggingface.co/DeepNarra/Paham-Experimental"
+      },
+      "embedding": {
+        "model_id": "jinaai/jina-embeddings-v5-omni-small",
+        "name": "jina-embeddings-v5-omni-small",
+        "organization": "jinaai",
+        "role": "embedding",
+        "license": "cc-by-nc-4.0",
+        "languages": [
+          "multilingual"
+        ],
+        "context_length": {
+          "value": 32768,
+          "source": "https://huggingface.co/jinaai/jina-embeddings-v5-omni-small/blob/main/config.json",
+          "status": "declared"
+        },
+        "parameters_count_b": {
+          "value": null,
+          "source": "https://huggingface.co/jinaai/jina-embeddings-v5-omni-small",
+          "status": "unknown"
+        },
+        "active_parameters_count_b": null,
+        "embedding_dimension": null,
+        "is_local_compatible": true,
+        "is_context_sufficient": true,
+        "supported_formats": [
+          "safetensors"
+        ],
+        "supported_quantizations": [
+          "FP16"
+        ],
+        "compatible_engines": [
+          "tei",
+          "vllm"
+        ],
+        "quality_score": null,
+        "specialization": "Hugging Face (feature-extraction)",
+        "domain_match": false,
+        "warnings": [
+          "данные о количестве параметров не указаны в карточке модели"
+        ],
+        "source_url": "https://huggingface.co/jinaai/jina-embeddings-v5-omni-small"
+      },
+      "reranker": {
+        "model_id": "BAAI/bge-reranker-v2.5-gemma2-lightweight",
+        "name": "bge-reranker-v2.5-gemma2-lightweight",
+        "organization": "BAAI",
+        "role": "reranker",
+        "license": "gemma",
+        "languages": [
+          "multilingual"
+        ],
+        "context_length": {
+          "value": 8192,
+          "source": "https://huggingface.co/BAAI/bge-reranker-v2.5-gemma2-lightweight/blob/main/config.json",
+          "status": "declared"
+        },
+        "parameters_count_b": {
+          "value": null,
+          "source": "https://huggingface.co/BAAI/bge-reranker-v2.5-gemma2-lightweight",
+          "status": "unknown"
+        },
+        "active_parameters_count_b": null,
+        "embedding_dimension": null,
+        "is_local_compatible": true,
+        "is_context_sufficient": true,
+        "supported_formats": [
+          "safetensors"
+        ],
+        "supported_quantizations": [
+          "FP16"
+        ],
+        "compatible_engines": [
+          "tei"
+        ],
+        "quality_score": null,
+        "specialization": "Hugging Face (text-classification)",
+        "domain_match": false,
+        "warnings": [
+          "данные о количестве параметров не указаны в карточке модели"
+        ],
+        "source_url": "https://huggingface.co/BAAI/bge-reranker-v2.5-gemma2-lightweight"
+      },
+      "estimated_total_vram_gb": 0.0,
+      "rationale": "Экономичная конфигурация с минимальной оценочной памятью (0.00 ГБ) и запасом под KV-кэш."
+    }
+  ],
+  "rejected_reasons": [
+    "Вариант 3 (Paham-Experimental + jina-embeddings-v5-omni-small + multilingual-reranker-small): уступает выбранным комплектам по соотношению качества и памяти (0.00 ГБ).",
+    "Вариант 4 (Paham-Experimental + jina-embeddings-v5-omni-small + bge-reranker-v2-minicpm-layerwise): уступает выбранным комплектам по соотношению качества и памяти (0.00 ГБ).",
+    "Вариант 5 (Paham-Experimental + Granite-Embedding-97M-Multilingual-R2-CoreAI + bge-reranker-v2-m3): уступает выбранным комплектам по соотношению качества и памяти (0.19 ГБ).",
+    "Вариант 6 (Paham-Experimental + Granite-Embedding-97M-Multilingual-R2-CoreAI + bge-reranker-v2.5-gemma2-lightweight): уступает выбранным комплектам по соотношению качества и памяти (0.19 ГБ).",
+    "Вариант 7 (Paham-Experimental + Granite-Embedding-97M-Multilingual-R2-CoreAI + multilingual-reranker-small): уступает выбранным комплектам по соотношению качества и памяти (0.19 ГБ).",
+    "Вариант 8 (Paham-Experimental + Granite-Embedding-97M-Multilingual-R2-CoreAI + bge-reranker-v2-minicpm-layerwise): уступает выбранным комплектам по соотношению качества и памяти (0.19 ГБ).",
+    "Вариант 9 (Paham-Experimental + NandiBERT-450M-49k-en-ne-trim + bge-reranker-v2-m3): уступает выбранным комплектам по соотношению качества и памяти (0.90 ГБ).",
+    "Вариант 10 (Paham-Experimental + NandiBERT-450M-49k-en-ne-trim + bge-reranker-v2.5-gemma2-lightweight): уступает выбранным комплектам по соотношению качества и памяти (0.90 ГБ).",
+    "Вариант 11 (Inkling-2-Mini-LookAtMyQuant-12.8GB + jina-embeddings-v5-omni-small + bge-reranker-v2-m3): уступает выбранным комплектам по соотношению качества и памяти (0.00 ГБ)."
+  ],
+  "deployment_plan": {
+    "project_id": "proj-24d8d071",
+    "status": "no_feasible_solution",
+    "primary": null,
+    "fallback": null,
+    "rejected": [
+      {
+        "model_set_id": "Primary_Quality",
+        "reason": "vLLM предполагает Linux; другая ОС требует отдельного подтверждения"
+      },
+      {
+        "model_set_id": "Primary_Quality",
+        "reason": "CPU-LLM доступен только для llama.cpp/Ollama"
+      },
+      {
+        "model_set_id": "Primary_Quality",
+        "reason": "TEI на Windows требует Linux/WSL; native deployment не поддержан планировщиком"
+      },
+      {
+        "model_set_id": "Economic_Memory",
+        "reason": "vLLM предполагает Linux; другая ОС требует отдельного подтверждения"
+      },
+      {
+        "model_set_id": "Economic_Memory",
+        "reason": "CPU-LLM доступен только для llama.cpp/Ollama"
+      },
+      {
+        "model_set_id": "Economic_Memory",
+        "reason": "TEI на Windows требует Linux/WSL; native deployment не поддержан планировщиком"
+      }
+    ],
+    "warnings": [
+      "Подходящая конфигурация не найдена. Проверьте каталог, CPU-offload, уменьшение контекста/параллелизма, GGUF/квантизацию или unload policy."
+    ],
+    "sources": [],
+    "created_at": "2026-11-26T09:44:18.263031+00:00",
+    "verification_required": true,
+    "constraints": {
+      "hardware": {
+        "ram_gb": 32.0,
+        "cpu": "AMD Ryzen 9 9950X",
+        "os": "Windows 12",
+        "gpus": [
+          {
+            "name": "RTX 5090",
+            "vram_gb": 16.0,
+            "count": 1
+          }
+        ],
+        "reserved_ram_gb": 4.0,
+        "reserved_vram_gb": 0.0
+      },
+      "requirements": {
+        "language": "de",
+        "domain": "code",
+        "local_only": true,
+        "context_length": 8192,
+        "parallel_sessions": 1,
+        "min_context_length": 8192,
+        "min_parallel_sessions": 1,
+        "allow_reduce_context": false,
+        "allow_reduce_parallelism": false,
+        "allow_cpu_offload": true,
+        "priority": "memory",
+        "embedding_batch_size": 16,
+        "reranker_batch_size": 8,
+        "license_allowlist": []
+      }
+    }
+  },
+  "reflection": null,
+  "scs_code": null,
+  "warnings": [
+    "Модель Paham-Experimental имеет неизвестное количество параметров. Расчет VRAM может быть некорректным.",
+    "Модель Inkling-2-Mini-LookAtMyQuant-12.8GB имеет неизвестное количество параметров. Расчет VRAM может быть некорректным.",
+    "Модель Inkling-2-Mini-LookAtMyQuant-8.9GB имеет неизвестное количество параметров. Расчет VRAM может быть некорректным.",
+    "Модель Inkling-2-Mini-LookAtMyQuant-11.2GB имеет неизвестное количество параметров. Расчет VRAM может быть некорректным.",
+    "Модель Phi-3.5-mini-instruct имеет неизвестное количество параметров. Расчет VRAM может быть некорректным.",
+    "Модель Phi-4-mini-instruct-GGUF имеет неизвестное количество параметров. Расчет VRAM может быть некорректным.",
+    "Модель voyage-4-nano имеет неизвестное количество параметров. Расчет VRAM может быть некорректным.",
+    "Модель jina-embeddings-v5-omni-small имеет неизвестное количество параметров. Расчет VRAM может быть некорректным.",
+    "Модель bge-reranker-v2-m3 имеет неизвестное количество параметров. Расчет VRAM может быть некорректным.",
+    "Модель bge-reranker-v2.5-gemma2-lightweight имеет неизвестное количество параметров. Расчет VRAM может быть некорректным.",
+    "Модель multilingual-reranker-small имеет неизвестное количество параметров. Расчет VRAM может быть некорректным.",
+    "Модель bge-reranker-v2-minicpm-layerwise имеет неизвестное количество параметров. Расчет VRAM может быть некорректным."
+  ],
+  "trace": [
+    {
+      "agent": "RequirementsAnalyst",
+      "step": "analyze_requirements",
+      "details": "Сформирован профиль задачи: language=de, domain=code, max_context_length=8192, sessions=1, privacy_required=True. Оборудование: GPU=RTX 5090, VRAM=16.0 ГБ.",
+      "candidates_count": 0,
+      "timestamp": "2026-11-26T09:44:18.077991+00:00"
+    },
+    {
+      "agent": "ModelResearcher",
+      "step": "kb_status_check",
+      "details": "Единая локальная БЗ активна (всего моделей: 227; обновление HF Hub: 2026-11-23T23:20:22.609022+00:00)",
+      "candidates_count": 227,
+      "timestamp": "2026-11-26T09:44:18.244087+00:00"
+    },
+    {
+      "agent": "ModelResearcher",
+      "step": "kb_search:llm",
+      "details": "БЗ: для роли 'llm' отобрано 14 кандидатов (lang=de, min_ctx=8192)",
+      "candidates_count": 14,
+      "timestamp": "2026-11-26T09:44:18.244114+00:00"
+    },
+    {
+      "agent": "ModelResearcher",
+      "step": "kb_search:embedding",
+      "details": "БЗ: для роли 'embedding' отобрано 3 кандидатов (lang=de, min_ctx=8192)",
+      "candidates_count": 3,
+      "timestamp": "2026-11-26T09:44:18.244121+00:00"
+    },
+    {
+      "agent": "ModelResearcher",
+      "step": "kb_search:reranker",
+      "details": "БЗ: для роли 'reranker' отобрано 5 кандидатов (lang=de, min_ctx=512)",
+      "candidates_count": 5,
+      "timestamp": "2026-11-26T09:44:18.244126+00:00"
+    },
+    {
+      "agent": "ModelResearcher",
+      "step": "pipeline_integrity_check",
+      "details": "Контур RAG жизнеспособен! Отобрано из актуальной БЗ: LLM=14, Emb=3, Rerank=5.",
+      "candidates_count": 22,
+      "timestamp": "2026-11-26T09:44:18.244131+00:00"
+    },
+    {
+      "agent": "ModelSelector",
+      "step": "rank_combinations_deterministic",
+      "details": "Сформировано 2 комплектов (детерминированный отбор) из 108 допустимых.",
+      "candidates_count": 108,
+      "timestamp": "2026-11-26T09:44:18.260115+00:00"
+    },
+    {
+      "agent": "inference_configurator",
+      "step": "started",
+      "details": "status=running",
+      "candidates_count": 2,
+      "timestamp": "2026-11-26T09:44:18.262229+00:00"
+    },
+    {
+      "agent": "inference_configurator",
+      "step": "finished",
+      "details": "status=no_solution, variants=0",
+      "candidates_count": 0,
+      "timestamp": "2026-11-26T09:44:18.263142+00:00"
+    }
+  ],
+  "errors": [
+    "Агент 4: не найдена допустимая конфигурация совместного инференса."
+  ]
+}

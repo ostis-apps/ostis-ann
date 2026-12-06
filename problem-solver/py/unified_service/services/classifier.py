@@ -1,6 +1,3 @@
-"""
-Task classifier service - determines if query is informational or build_model
-"""
 import logging
 from langchain_core.messages import HumanMessage
 from models import TaskCategory
@@ -11,23 +8,37 @@ logger = logging.getLogger(__name__)
 
 
 class TaskClassifier:
-    """Classifies user queries into task categories"""
-    
     def __init__(self):
         self.llm_manager = get_llm_manager()
         logger.info("TaskClassifier initialized")
+
+    @staticmethod
+    def _is_rag_design_query(query: str) -> bool:
+        q = query.lower()
+        rag_markers = (
+            "rag-ассистент",
+            "rag ассистент",
+            "rag-контур",
+            "rag контур",
+            "reranker",
+            "реранкер",
+            "embedding",
+            "эмбеддинг",
+            "vram",
+            "rtx ",
+            "a100",
+            "h100",
+            "инференс",
+            "inference",
+            "ассистента по",
+            "ассистент для поиска",
+        )
+        return any(marker in q for marker in rag_markers)
     
     async def classify(self, query: str) -> TaskCategory:
-        """
-        Classify user query into task category
-        
-        Args:
-            query: User query
-            
-        Returns:
-            TaskCategory enum value
-        """
         logger.info(f"Classifying query: {query[:100]}...")
+        if self._is_rag_design_query(query):
+            return TaskCategory.RAG_DESIGN
         
         prompt = f"""
 Ты — интеллектуальный маршрутизатор задач в области машинного обучения и ИИ.
@@ -50,10 +61,8 @@ class TaskClassifier:
                 temperature=0.3
             )
             
-            # Extract category from response
             category_str = response.strip().lower()
             
-            # Parse response
             if 'informational' in category_str:
                 category = TaskCategory.INFORMATIONAL
             elif 'build_model' in category_str or 'build' in category_str:
@@ -69,16 +78,9 @@ class TaskClassifier:
             raise ClassificationException(f"Failed to classify query: {str(e)}")
     
     def classify_sync(self, query: str) -> TaskCategory:
-        """
-        Synchronous version of classify
-        
-        Args:
-            query: User query
-            
-        Returns:
-            TaskCategory enum value
-        """
         logger.info(f"Classifying query (sync): {query[:100]}...")
+        if self._is_rag_design_query(query):
+            return TaskCategory.RAG_DESIGN
         
         prompt = f"""
 Ты — интеллектуальный маршрутизатор задач в области машинного обучения и ИИ.
@@ -101,10 +103,8 @@ class TaskClassifier:
                 temperature=0.3
             )
             
-            # Extract category from response
             category_str = response.strip().lower()
             
-            # Parse response
             if 'informational' in category_str:
                 category = TaskCategory.INFORMATIONAL
             elif 'build_model' in category_str or 'build' in category_str:
@@ -118,4 +118,3 @@ class TaskClassifier:
         except Exception as e:
             logger.error(f"Error classifying query: {e}", exc_info=True)
             raise ClassificationException(f"Failed to classify query: {str(e)}")
-

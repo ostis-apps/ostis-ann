@@ -1,5 +1,5 @@
-import {clsx, type ClassValue} from "clsx"
-import {twMerge} from "tailwind-merge"
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
 import axios, { AxiosInstance, InternalAxiosRequestConfig, AxiosError } from "axios";
 
 type TokenResponse = {
@@ -13,7 +13,7 @@ type TokenResponse = {
 
 function getTokens(): TokenResponse | null {
   try {
-    return JSON.parse(sessionStorage.getItem('kc_tokens') || 'null') as TokenResponse | null;
+    return JSON.parse(sessionStorage.getItem("kc_tokens") || "null") as TokenResponse | null;
   } catch {
     return null;
   }
@@ -26,35 +26,36 @@ function getAccessToken(): string | null {
 
 function isTokenExpiringSoon(tokens: TokenResponse | null): boolean {
   if (!tokens?.access_token) return true;
-  
+
   try {
-    const parts = tokens.access_token.split('.');
+    const parts = tokens.access_token.split(".");
     if (parts.length < 2) return true;
-    
-    const payload = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')));
+
+    const payload = JSON.parse(atob(parts[1].replace(/-/g, "+").replace(/_/g, "/")));
     const exp = payload.exp;
-    
+
     if (!exp) return true;
-    
+
     const now = Math.floor(Date.now() / 1000);
-    return (exp - now) < 60;
+    return exp - now < 60;
   } catch {
     return true;
   }
 }
 
 function setTokens(tokens: TokenResponse): void {
-  sessionStorage.setItem('kc_tokens', JSON.stringify(tokens));
+  sessionStorage.setItem("kc_tokens", JSON.stringify(tokens));
 }
 
-const KEYCLOAK_BASE = (import.meta as any).env?.VITE_KEYCLOAK_BASE || 'https://localhost:8443';
-const CLIENT_ID = (import.meta as any).env?.VITE_KEYCLOAK_CLIENT_ID || 'spa-client';
-const TOKEN_ENDPOINT = `${KEYCLOAK_BASE}/realms/ostis-ann/protocol/openid-connect/token`;
+const KEYCLOAK_BASE = (import.meta as any).env?.VITE_KEYCLOAK_BASE || "http://localhost:8081";
+const KEYCLOAK_REALM = (import.meta as any).env?.VITE_KEYCLOAK_REALM || "ostis-ann";
+const CLIENT_ID = (import.meta as any).env?.VITE_KEYCLOAK_CLIENT_ID || "spa-client";
+const TOKEN_ENDPOINT = `${KEYCLOAK_BASE}/realms/${KEYCLOAK_REALM}/protocol/openid-connect/token`;
 
 function toFormUrlEncoded(obj: Record<string, string>): string {
   return Object.entries(obj)
-    .map(([k, v]) => encodeURIComponent(k) + '=' + encodeURIComponent(v))
-    .join('&');
+    .map(([k, v]) => encodeURIComponent(k) + "=" + encodeURIComponent(v))
+    .join("&");
 }
 
 let isRefreshing = false;
@@ -64,73 +65,67 @@ let failedQueue: Array<{
   config: InternalAxiosRequestConfig;
 }> = [];
 
-async function refreshAccessToken(): Promise<TokenResponse | null> {
+async function refreshAccessToken(): Promise<{ tokens: TokenResponse | null; invalidGrant: boolean }> {
   const tokens = getTokens();
   if (!tokens?.refresh_token) {
-    return null;
+    return { tokens: null, invalidGrant: true };
   }
 
   try {
     const body = toFormUrlEncoded({
-      grant_type: 'refresh_token',
+      grant_type: "refresh_token",
       client_id: CLIENT_ID,
-      refresh_token: tokens.refresh_token
+      refresh_token: tokens.refresh_token,
     });
 
     const res = await fetch(TOKEN_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body,
     });
 
     if (!res.ok) {
-      const txt = await res.text();
-      console.error(`Token refresh failed ${res.status}: ${txt}`);
-      return null;
+      const invalidGrant = res.status === 400 || res.status === 401;
+      return { tokens: null, invalidGrant };
     }
 
-    const newTokens = await res.json() as TokenResponse;
+    const newTokens = (await res.json()) as TokenResponse;
     const merged: TokenResponse = {
       ...tokens,
       ...newTokens,
-      refresh_token: newTokens.refresh_token || tokens.refresh_token
+      refresh_token: newTokens.refresh_token || tokens.refresh_token,
     };
-    
+
     setTokens(merged);
-    return merged;
-  } catch (error) {
-    console.error('Token refresh error:', error);
-    return null;
+    return { tokens: merged, invalidGrant: false };
+  } catch {
+    return { tokens: null, invalidGrant: false };
   }
 }
 
-
 const GATEWAY_BASE_URL =
-  (import.meta as any).env?.VITE_GATEWAY_BASE ||
-  "https://gateway.local.test";
+  (import.meta as any).env?.VITE_GATEWAY_BASE || "http://localhost:8001";
 
 const API: AxiosInstance = axios.create({
-    baseURL: GATEWAY_BASE_URL,
-    headers: {"Content-Type": "application/json"},
+  baseURL: GATEWAY_BASE_URL,
+  headers: { "Content-Type": "application/json" },
 });
 
 API.interceptors.request.use(async (config: InternalAxiosRequestConfig) => {
   let tokens = getTokens();
-  
+
   if (tokens && isTokenExpiringSoon(tokens) && !isRefreshing) {
     isRefreshing = true;
     try {
-      const newTokens = await refreshAccessToken();
-      if (newTokens) {
-        tokens = newTokens;
+      const result = await refreshAccessToken();
+      if (result.tokens) {
+        tokens = result.tokens;
       }
-    } catch (error) {
-      console.warn('Failed to refresh token proactively:', error);
     } finally {
       isRefreshing = false;
     }
   }
-  
+
   const token = tokens?.access_token || getAccessToken();
   if (token && config.headers) {
     config.headers.Authorization = `Bearer ${token}`;
@@ -143,7 +138,7 @@ API.interceptors.response.use(
   async (error: AxiosError) => {
     const originalRequest = error.config as InternalAxiosRequestConfig & { _retry?: boolean };
 
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    if (error.response?.status === 401 && originalRequest && !originalRequest._retry) {
       originalRequest._retry = true;
 
       if (isRefreshing) {
@@ -155,8 +150,8 @@ API.interceptors.response.use(
       isRefreshing = true;
 
       try {
-        const newTokens = await refreshAccessToken();
-        
+        const { tokens: newTokens, invalidGrant } = await refreshAccessToken();
+
         if (newTokens?.access_token) {
           const newToken = newTokens.access_token;
 
@@ -177,20 +172,18 @@ API.interceptors.response.use(
             reject(error);
           });
           failedQueue = [];
-          
-          sessionStorage.removeItem('kc_tokens');
-          window.location.href = '/';
+
+          if (invalidGrant) {
+            sessionStorage.removeItem("kc_tokens");
+            window.location.href = "/";
+          }
           return Promise.reject(error);
         }
       } catch (refreshError) {
-
         failedQueue.forEach(({ reject }) => {
           reject(refreshError);
         });
         failedQueue = [];
-        
-        sessionStorage.removeItem('kc_tokens');
-        window.location.href = '/';
         return Promise.reject(refreshError);
       } finally {
         isRefreshing = false;
@@ -207,9 +200,9 @@ export function cn(...inputs: ClassValue[]) {
 
 export type AgentStatus = "question" | "complete" | "processing" | "error";
 
-export type TaskCategory = "informational" | "build_model" | "unclear";
+export type TaskCategory = "informational" | "build_model" | "rag_design" | "unclear";
 
-export type ChatMode = "auto" | "consultant" | "designer";
+export type ChatMode = "auto" | "consultant" | "designer" | "rag_designer";
 
 export interface FormField {
   name: string;
@@ -241,6 +234,7 @@ export interface ChatResponse {
   alternative_models?: string[] | null;
   best_link?: string | null;
   other_links?: string[];
+  rag_design?: Record<string, any> | null;
 }
 
 interface FileUploadResponse {
@@ -300,7 +294,7 @@ export const api = {
         headers: {
           "Content-Type": "multipart/form-data",
         },
-      },
+      }
     );
     return data;
   },
@@ -335,7 +329,26 @@ export const api = {
   },
 
   async deleteDialog(sessionId: string): Promise<{ success: boolean; message: string }> {
-    const { data } = await API.delete<{ success: boolean; message: string }>(`/api/v1/dialogs/${sessionId}`);
+    const { data } = await API.delete<{ success: boolean; message: string }>(
+      `/api/v1/dialogs/${sessionId}`
+    );
+    return data;
+  },
+
+  async exportRagProject(projectId: string, format: "json" | "yaml"): Promise<string> {
+    const { data } = await API.get(
+      `/api/v1/rag-designer/projects/${encodeURIComponent(projectId)}/export`,
+      {
+        params: { format },
+        responseType: "text",
+        transformResponse: [(v) => v],
+      }
+    );
+    return data as string;
+  },
+
+  async listOstisCases(): Promise<any[]> {
+    const { data } = await API.get<any[]>("/api/v1/rag-designer/ostis/cases");
     return data;
   },
 };
