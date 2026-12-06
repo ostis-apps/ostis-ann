@@ -1,49 +1,17 @@
-# Python
+﻿.env
+.env.*
+!.env.example
+chroma_db/
+temp_uploads/
+unified_rag_app.db
+*.sqlite3
+!**/knowledge_base.sqlite3
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-
-# Virtual Environment
+.venv/
 venv/
-env/
-ENV/
-.env
-
-# IDE
-.idea/
-.vscode/
-*.swp
-*.swo
-.DS_Store
-
-# Project specific
-*.log
-temp_*
-.coverage
-htmlcov/
-.pytest_cache/``
-.mypy_cache/
-
-# Database
-*.db
-*.sqlite3
-
-# Chroma
-api/chroma_db
+.pytest_cache/
+.ruff_cache/
+node_modules/
+dist/
+build/

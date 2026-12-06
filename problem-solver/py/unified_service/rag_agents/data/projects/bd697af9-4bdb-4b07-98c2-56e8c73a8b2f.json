@@ -1,0 +1,66 @@
+{
+  "project_id": "bd697af9-4bdb-4b07-98c2-56e8c73a8b2f",
+  "request": {
+    "task_description": "Какая модель лучше для распознавания лиц?",
+    "user_clarifications": {},
+    "chat_history": [
+      "Какая модель лучше для распознавания лиц?",
+      "Пример кода для сверточной сети на TensorFlow"
+    ]
+  },
+  "hardware": {
+    "cpu": "Generic x86_64",
+    "ram_gb": 0.0,
+    "gpu_name": null,
+    "gpu_count": 0,
+    "vram_gb": 0.0,
+    "os": "Linux",
+    "allow_cpu_offload": false
+  },
+  "requirements": null,
+  "clarification_questions": [
+    {
+      "field_name": "gpu_name",
+      "question": "Не указана видеокарта и не подтверждён допустимый запуск на CPU. Укажите модель и объём VRAM GPU либо разрешите CPU-режим.",
+      "importance": "critical",
+      "reason_rule_id": "RULE_NO_ACCELERATOR"
+    },
+    {
+      "field_name": "ram_gb",
+      "question": "Укажите объём системной оперативной памяти (RAM) сервера в ГБ (например: 64 ГБ RAM).",
+      "importance": "critical",
+      "reason_rule_id": "RULE_MISSING_SYSTEM_RAM"
+    },
+    {
+      "field_name": "language",
+      "question": "Уточните целевой язык документов и ответов ассистента (например: русский или английский).",
+      "importance": "critical",
+      "reason_rule_id": "RULE_MISSING_LANGUAGE"
+    }
+  ],
+  "candidates": [],
+  "is_pipeline_viable": null,
+  "model_sets": [],
+  "rejected_reasons": [],
+  "deployment_plan": null,
+  "reflection": null,
+  "scs_code": null,
+  "warnings": [],
+  "trace": [
+    {
+      "agent": "RequirementsAnalyst",
+      "step": "analyze_requirements",
+      "details": "Обнаружены недостающие критичные сведения (4 шт.). Требуется уточнение у пользователя в чате.",
+      "candidates_count": 0,
+      "timestamp": "2026-12-06T18:26:27.762693+00:00"
+    },
+    {
+      "agent": "RequirementsAnalyst",
+      "step": "analyze_requirements",
+      "details": "Обнаружены недостающие критичные сведения (3 шт.). Требуется уточнение у пользователя в чате.",
+      "candidates_count": 0,
+      "timestamp": "2026-12-06T18:27:07.116198+00:00"
+    }
+  ],
+  "errors": []
+}

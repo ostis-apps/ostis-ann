@@ -4,6 +4,7 @@ cmake-build-debug
 cmake-build-release
 /build
 /bin
+/certs
 
 .venv
 *.pyc
@@ -17,6 +18,8 @@ ostis-web-platform
 kb.bin
 data.db
 secret.txt
+
+node_modules/
 
 __pycache__
 

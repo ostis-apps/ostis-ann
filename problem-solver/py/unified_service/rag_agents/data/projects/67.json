@@ -1,0 +1,4154 @@
+{
+  "project_id": "67",
+  "request": {
+    "task_description": "Локальный русскоязычный RAG-ассистент по технической документации на RTX 4090. Данные нельзя передавать во внешние API. Ожидается 3 параллельные сессии, допускается перенос embedding и reranker на CPU.",
+    "user_clarifications": {}
+  },
+  "hardware": {
+    "cpu": "AMD Ryzen 9 9950X",
+    "ram_gb": 64.0,
+    "gpu_name": "NVIDIA GeForce RTX 4090",
+    "gpu_count": 1,
+    "vram_gb": 24.0,
+    "os": "Linux",
+    "allow_cpu_offload": true
+  },
+  "requirements": {
+    "language": "ru",
+    "domain": "technical",
+    "max_context_length": 8192,
+    "privacy_required": true,
+    "parallel_sessions": 3,
+    "priority_quality": 3,
+    "priority_speed": 3,
+    "priority_memory": 4,
+    "allow_cpu_offload": true,
+    "warnings": []
+  },
+  "clarification_questions": [],
+  "catalog_version": "2026.11.1",
+  "candidates": [
+    {
+      "model_id": "inclusionAI/Ling-2.5-1T",
+      "name": "Ling-2.5-1T",
+      "organization": "Ant Group",
+      "role": "llm",
+      "license": "MIT",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 1048576,
+        "source": "catalog:llmCatalog:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 1000.0,
+        "source": "catalog:llmCatalog:size",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": {
+        "value": 8.3,
+        "source": "catalog:llmCatalog:size_active",
+        "status": "catalog"
+      },
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "Q4_K_M",
+        "Q8_0",
+        "FP16"
+      ],
+      "compatible_engines": [
+        "vllm",
+        "sglang",
+        "llama.cpp",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 1445.0,
+        "source": "catalog:llmCatalog:elo",
+        "status": "benchmark"
+      },
+      "specialization": "Высочайшая скорость рассуждений и работы инструментов на масштабе 1T",
+      "domain_match": true,
+      "warnings": [],
+      "source_url": "https://huggingface.co/inclusionAI/Ling-2.5-1T"
+    },
+    {
+      "model_id": "Qwen/Qwen3.5-27B",
+      "name": "Qwen3.5-27B",
+      "organization": "Alibaba",
+      "role": "llm",
+      "license": "MIT",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 268288,
+        "source": "catalog:llmCatalog:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 27.0,
+        "source": "catalog:llmCatalog:size",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "Q4_K_M",
+        "Q8_0",
+        "FP16"
+      ],
+      "compatible_engines": [
+        "vllm",
+        "sglang",
+        "llama.cpp",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 1435.0,
+        "source": "catalog:llmCatalog:elo",
+        "status": "benchmark"
+      },
+      "specialization": "Эффективные рассуждения и мультимодальные инструкции среднего уровня",
+      "domain_match": true,
+      "warnings": [],
+      "source_url": "https://huggingface.co/Qwen/Qwen3.5-27B"
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V3.2",
+      "name": "DeepSeek-V3.2",
+      "organization": "DeepSeek",
+      "role": "llm",
+      "license": "MIT",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 131072,
+        "source": "catalog:llmCatalog:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 685.0,
+        "source": "catalog:llmCatalog:size",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": {
+        "value": 37.0,
+        "source": "catalog:llmCatalog:size_active",
+        "status": "catalog"
+      },
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "Q4_K_M",
+        "Q8_0",
+        "FP16"
+      ],
+      "compatible_engines": [
+        "vllm",
+        "sglang",
+        "llama.cpp",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 1424.0,
+        "source": "catalog:llmCatalog:elo",
+        "status": "benchmark"
+      },
+      "specialization": "Передовые способности в высшей математике, логике и программировании",
+      "domain_match": true,
+      "warnings": [],
+      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2"
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V3.2-Speciale",
+      "name": "DeepSeek-V3.2-Speciale",
+      "organization": "DeepSeek",
+      "role": "llm",
+      "license": "MIT",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 131072,
+        "source": "catalog:llmCatalog:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 685.0,
+        "source": "catalog:llmCatalog:size",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": {
+        "value": 37.0,
+        "source": "catalog:llmCatalog:size_active",
+        "status": "catalog"
+      },
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "Q4_K_M",
+        "Q8_0",
+        "FP16"
+      ],
+      "compatible_engines": [
+        "vllm",
+        "sglang",
+        "llama.cpp",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 1424.0,
+        "source": "catalog:llmCatalog:elo",
+        "status": "benchmark"
+      },
+      "specialization": "Экстремально длинные цепочки доказательств и математическое рассуждение",
+      "domain_match": true,
+      "warnings": [],
+      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Speciale"
+    },
+    {
+      "model_id": "meta-llama/Llama-4-Maverick-17B-128E-Instruct",
+      "name": "Llama-4-Maverick-17B-128E-Instruct",
+      "organization": "Meta",
+      "role": "llm",
+      "license": "Llama 4 License",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 524288,
+        "source": "catalog:llmCatalog:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 400.0,
+        "source": "catalog:llmCatalog:size",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": {
+        "value": 17.0,
+        "source": "catalog:llmCatalog:size_active",
+        "status": "catalog"
+      },
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "Q4_K_M",
+        "Q8_0",
+        "FP16"
+      ],
+      "compatible_engines": [
+        "vllm",
+        "sglang",
+        "llama.cpp",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 1417.0,
+        "source": "catalog:llmCatalog:elo",
+        "status": "benchmark"
+      },
+      "specialization": "Написание кода, сложная логика и высокая эффективность вычислений",
+      "domain_match": true,
+      "warnings": [],
+      "source_url": "https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct"
+    },
+    {
+      "model_id": "microsoft/Phi-4-reasoning-vision-15B",
+      "name": "Phi-4-reasoning-vision-15B",
+      "organization": "Microsoft",
+      "role": "llm",
+      "license": "MIT",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 16793,
+        "source": "catalog:llmCatalog:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 15.0,
+        "source": "catalog:llmCatalog:size",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "Q4_K_M",
+        "Q8_0",
+        "FP16"
+      ],
+      "compatible_engines": [
+        "vllm",
+        "sglang",
+        "llama.cpp",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 1393.0,
+        "source": "catalog:llmCatalog:elo",
+        "status": "benchmark"
+      },
+      "specialization": "Мощная математика, чтение графиков и глубокий анализ экранного UI",
+      "domain_match": true,
+      "warnings": [],
+      "source_url": "https://huggingface.co/microsoft/Phi-4-reasoning-vision-15B"
+    },
+    {
+      "model_id": "openai/gpt-oss-120b",
+      "name": "gpt-oss-120b",
+      "organization": "OpenAI",
+      "role": "llm",
+      "license": "Apache 2.0",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 134144,
+        "source": "catalog:llmCatalog:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 117.0,
+        "source": "catalog:llmCatalog:size",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": {
+        "value": 5.1,
+        "source": "catalog:llmCatalog:size_active",
+        "status": "catalog"
+      },
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "Q4_K_M",
+        "Q8_0",
+        "FP16"
+      ],
+      "compatible_engines": [
+        "vllm",
+        "sglang",
+        "llama.cpp",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 1375.0,
+        "source": "catalog:llmCatalog:elo",
+        "status": "benchmark"
+      },
+      "specialization": "Глубокие рассуждения и выполнение сложных многошаговых агентных задач",
+      "domain_match": true,
+      "warnings": [],
+      "source_url": "https://huggingface.co/openai/gpt-oss-120b"
+    },
+    {
+      "model_id": "google/gemma-3-27b-it",
+      "name": "gemma-3-27b-it",
+      "organization": "Google",
+      "role": "llm",
+      "license": "Gemma Terms",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 131072,
+        "source": "catalog:llmCatalog:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 27.0,
+        "source": "catalog:llmCatalog:size",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "Q4_K_M",
+        "Q8_0",
+        "FP16"
+      ],
+      "compatible_engines": [
+        "vllm",
+        "sglang",
+        "llama.cpp",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 1365.0,
+        "source": "catalog:llmCatalog:elo",
+        "status": "benchmark"
+      },
+      "specialization": "Сильные рассуждения и обработка смешанных данных (текст + изображения)",
+      "domain_match": true,
+      "warnings": [],
+      "source_url": "https://huggingface.co/google/gemma-3-27b-it"
+    },
+    {
+      "model_id": "saiga-llama-4-100b",
+      "name": "Saiga Llama 4 100B",
+      "organization": "Saiga",
+      "role": "llm",
+      "license": "Llama 4 License",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 131072,
+        "source": "catalog:llmCatalog:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 109.0,
+        "source": "catalog:llmCatalog:size",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": {
+        "value": 17.0,
+        "source": "catalog:llmCatalog:size_active",
+        "status": "catalog"
+      },
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "Q4_K_M",
+        "Q8_0",
+        "FP16"
+      ],
+      "compatible_engines": [
+        "vllm",
+        "sglang",
+        "llama.cpp",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 1350.0,
+        "source": "catalog:llmCatalog:elo",
+        "status": "benchmark"
+      },
+      "specialization": "Флагманские логические рассуждения и анализ текстов на русском языке",
+      "domain_match": true,
+      "warnings": [],
+      "source_url": "https://huggingface.co/saiga-llama-4-100b"
+    },
+    {
+      "model_id": "Qwen/Qwen3.5-397B-A17B",
+      "name": "Qwen3.5-397B-A17B",
+      "organization": "Alibaba",
+      "role": "llm",
+      "license": "MIT",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 268288,
+        "source": "catalog:llmCatalog:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 397.0,
+        "source": "catalog:llmCatalog:size",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": {
+        "value": 17.0,
+        "source": "catalog:llmCatalog:size_active",
+        "status": "catalog"
+      },
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "Q4_K_M",
+        "Q8_0",
+        "FP16"
+      ],
+      "compatible_engines": [
+        "vllm",
+        "sglang",
+        "llama.cpp",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 1464.0,
+        "source": "catalog:llmCatalog:elo",
+        "status": "benchmark"
+      },
+      "specialization": "Тяжелый open-weight флагман для агентных систем и сложного анализа",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B"
+    },
+    {
+      "model_id": "zai-org/GLM-5",
+      "name": "GLM-5",
+      "organization": "Zhipu AI",
+      "role": "llm",
+      "license": "MIT",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 204800,
+        "source": "catalog:llmCatalog:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 744.0,
+        "source": "catalog:llmCatalog:size",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": {
+        "value": 40.0,
+        "source": "catalog:llmCatalog:size_active",
+        "status": "catalog"
+      },
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "Q4_K_M",
+        "Q8_0",
+        "FP16"
+      ],
+      "compatible_engines": [
+        "vllm",
+        "sglang",
+        "llama.cpp",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 1456.0,
+        "source": "catalog:llmCatalog:elo",
+        "status": "benchmark"
+      },
+      "specialization": "Длинногоризонтное планирование, системная инженерия и агентные задачи",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/zai-org/GLM-5"
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2.5",
+      "name": "Kimi-K2.5",
+      "organization": "Moonshot AI",
+      "role": "llm",
+      "license": "Modified MIT",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 262144,
+        "source": "catalog:llmCatalog:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 1000.0,
+        "source": "catalog:llmCatalog:size",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": {
+        "value": 32.0,
+        "source": "catalog:llmCatalog:size_active",
+        "status": "catalog"
+      },
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "Q4_K_M",
+        "Q8_0",
+        "FP16"
+      ],
+      "compatible_engines": [
+        "vllm",
+        "sglang",
+        "llama.cpp",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 1453.0,
+        "source": "catalog:llmCatalog:elo",
+        "status": "benchmark"
+      },
+      "specialization": "Параллельная обработка задач роем агентов и визуальное кодирование",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/moonshotai/Kimi-K2.5"
+    },
+    {
+      "model_id": "zai-org/GLM-4.7",
+      "name": "GLM-4.7",
+      "organization": "Zhipu AI",
+      "role": "llm",
+      "license": "MIT",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 204800,
+        "source": "catalog:llmCatalog:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 355.0,
+        "source": "catalog:llmCatalog:size",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": {
+        "value": 32.0,
+        "source": "catalog:llmCatalog:size_active",
+        "status": "catalog"
+      },
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "Q4_K_M",
+        "Q8_0",
+        "FP16"
+      ],
+      "compatible_engines": [
+        "vllm",
+        "sglang",
+        "llama.cpp",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 1443.0,
+        "source": "catalog:llmCatalog:elo",
+        "status": "benchmark"
+      },
+      "specialization": "Генерация кода и бесшовная интеграция с Model Context Protocol (MCP)",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/zai-org/GLM-4.7"
+    },
+    {
+      "model_id": "moonshotai/Kimi-K2-Instruct",
+      "name": "Kimi-K2-Instruct",
+      "organization": "Moonshot AI",
+      "role": "llm",
+      "license": "Modified MIT",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 262144,
+        "source": "catalog:llmCatalog:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 1000.0,
+        "source": "catalog:llmCatalog:size",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": {
+        "value": 32.0,
+        "source": "catalog:llmCatalog:size_active",
+        "status": "catalog"
+      },
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "Q4_K_M",
+        "Q8_0",
+        "FP16"
+      ],
+      "compatible_engines": [
+        "vllm",
+        "sglang",
+        "llama.cpp",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 1430.0,
+        "source": "catalog:llmCatalog:elo",
+        "status": "benchmark"
+      },
+      "specialization": "Строгое следование сложным системным инструкциям и вызов внешних API",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/moonshotai/Kimi-K2-Instruct"
+    },
+    {
+      "model_id": "zai-org/GLM-4.5",
+      "name": "GLM-4.5",
+      "organization": "Zhipu AI",
+      "role": "llm",
+      "license": "MIT",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 204800,
+        "source": "catalog:llmCatalog:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 355.0,
+        "source": "catalog:llmCatalog:size",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": {
+        "value": 32.0,
+        "source": "catalog:llmCatalog:size_active",
+        "status": "catalog"
+      },
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "Q4_K_M",
+        "Q8_0",
+        "FP16"
+      ],
+      "compatible_engines": [
+        "vllm",
+        "sglang",
+        "llama.cpp",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 1426.0,
+        "source": "catalog:llmCatalog:elo",
+        "status": "benchmark"
+      },
+      "specialization": "Базовая надежная производительность для корпоративного сектора",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/zai-org/GLM-4.5"
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V3.1-Terminus",
+      "name": "DeepSeek-V3.1-Terminus",
+      "organization": "DeepSeek",
+      "role": "llm",
+      "license": "MIT",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 131072,
+        "source": "catalog:llmCatalog:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 685.0,
+        "source": "catalog:llmCatalog:size",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": {
+        "value": 37.0,
+        "source": "catalog:llmCatalog:size_active",
+        "status": "catalog"
+      },
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "Q4_K_M",
+        "Q8_0",
+        "FP16"
+      ],
+      "compatible_engines": [
+        "vllm",
+        "sglang",
+        "llama.cpp",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 1423.0,
+        "source": "catalog:llmCatalog:elo",
+        "status": "benchmark"
+      },
+      "specialization": "Специализированные автономные агенты для работы с кодом и поиском",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.1-Terminus"
+    },
+    {
+      "model_id": "Qwen/Qwen3-Coder-Next",
+      "name": "Qwen3-Coder-Next",
+      "organization": "Alibaba",
+      "role": "llm",
+      "license": "Open weights",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 268288,
+        "source": "catalog:llmCatalog:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 80.0,
+        "source": "catalog:llmCatalog:size",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": {
+        "value": 3.0,
+        "source": "catalog:llmCatalog:size_active",
+        "status": "catalog"
+      },
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "Q4_K_M",
+        "Q8_0",
+        "FP16"
+      ],
+      "compatible_engines": [
+        "vllm",
+        "sglang",
+        "llama.cpp",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 1422.0,
+        "source": "catalog:llmCatalog:elo",
+        "status": "benchmark"
+      },
+      "specialization": "Профессиональная веб-разработка, кодинг и авто-исправление багов",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/Qwen/Qwen3-Coder-Next"
+    },
+    {
+      "model_id": "Qwen/Qwen3.5-35B-A3B",
+      "name": "Qwen3.5-35B-A3B",
+      "organization": "Alibaba",
+      "role": "llm",
+      "license": "MIT",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 268288,
+        "source": "catalog:llmCatalog:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 35.0,
+        "source": "catalog:llmCatalog:size",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": {
+        "value": 3.0,
+        "source": "catalog:llmCatalog:size_active",
+        "status": "catalog"
+      },
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "Q4_K_M",
+        "Q8_0",
+        "FP16"
+      ],
+      "compatible_engines": [
+        "vllm",
+        "sglang",
+        "llama.cpp",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 1422.0,
+        "source": "catalog:llmCatalog:elo",
+        "status": "benchmark"
+      },
+      "specialization": "Энергоэффективный инференс при сохранении высокого качества ответов",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B"
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V3",
+      "name": "DeepSeek-V3",
+      "organization": "DeepSeek",
+      "role": "llm",
+      "license": "MIT",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 131072,
+        "source": "catalog:llmCatalog:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 671.0,
+        "source": "catalog:llmCatalog:size",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": {
+        "value": 37.0,
+        "source": "catalog:llmCatalog:size_active",
+        "status": "catalog"
+      },
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "Q4_K_M",
+        "Q8_0",
+        "FP16"
+      ],
+      "compatible_engines": [
+        "vllm",
+        "sglang",
+        "llama.cpp",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 1422.0,
+        "source": "catalog:llmCatalog:elo",
+        "status": "benchmark"
+      },
+      "specialization": "Продвинутая фронтенд-разработка, Tool Calling и веб-поиск",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3"
+    },
+    {
+      "model_id": "inclusionAI/Ring-2.5-1T",
+      "name": "Ring-2.5-1T",
+      "organization": "Ant Group",
+      "role": "llm",
+      "license": "MIT",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 1048576,
+        "source": "catalog:llmCatalog:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 1000.0,
+        "source": "catalog:llmCatalog:size",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": {
+        "value": 63.0,
+        "source": "catalog:llmCatalog:size_active",
+        "status": "catalog"
+      },
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "Q4_K_M",
+        "Q8_0",
+        "FP16"
+      ],
+      "compatible_engines": [
+        "vllm",
+        "sglang",
+        "llama.cpp",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 1420.0,
+        "source": "catalog:llmCatalog:elo",
+        "status": "benchmark"
+      },
+      "specialization": "Экстремально сложное математическое моделирование (уровень олимпиад)",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/inclusionAI/Ring-2.5-1T"
+    },
+    {
+      "model_id": "XiaomiMiMo/MiMo-V2-Flash",
+      "name": "MiMo-V2-Flash",
+      "organization": "Xiaomi",
+      "role": "llm",
+      "license": "MIT",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 262144,
+        "source": "catalog:llmCatalog:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 309.0,
+        "source": "catalog:llmCatalog:size",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": {
+        "value": 12.5,
+        "source": "catalog:llmCatalog:size_active",
+        "status": "catalog"
+      },
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "Q4_K_M",
+        "Q8_0",
+        "FP16"
+      ],
+      "compatible_engines": [
+        "vllm",
+        "sglang",
+        "llama.cpp",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 1415.0,
+        "source": "catalog:llmCatalog:elo",
+        "status": "benchmark"
+      },
+      "specialization": "Глубокая интеграция с IDE (Cursor) и мгновенная веб-генерация верстки",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash"
+    },
+    {
+      "model_id": "mistralai/Mistral-Large-3-675B-Instruct-2512-BF16",
+      "name": "Mistral-Large-3-675B-Instruct-2512-BF16",
+      "organization": "Mistral AI",
+      "role": "llm",
+      "license": "Apache 2.0",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 262144,
+        "source": "catalog:llmCatalog:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 675.0,
+        "source": "catalog:llmCatalog:size",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": {
+        "value": 22.0,
+        "source": "catalog:llmCatalog:size_active",
+        "status": "catalog"
+      },
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "Q4_K_M",
+        "Q8_0",
+        "FP16"
+      ],
+      "compatible_engines": [
+        "vllm",
+        "sglang",
+        "llama.cpp",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 1410.0,
+        "source": "catalog:llmCatalog:elo",
+        "status": "benchmark"
+      },
+      "specialization": "Корпоративные процессы, сложный кодинг и соблюдение бизнес-правил",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512-BF16"
+    },
+    {
+      "model_id": "MiniMaxAI/MiniMax-M2.5",
+      "name": "MiniMax-M2.5",
+      "organization": "MiniMax",
+      "role": "llm",
+      "license": "Modified MIT",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 204800,
+        "source": "catalog:llmCatalog:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 230.0,
+        "source": "catalog:llmCatalog:size",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": {
+        "value": 10.0,
+        "source": "catalog:llmCatalog:size_active",
+        "status": "catalog"
+      },
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "Q4_K_M",
+        "Q8_0",
+        "FP16"
+      ],
+      "compatible_engines": [
+        "vllm",
+        "sglang",
+        "llama.cpp",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 1410.0,
+        "source": "catalog:llmCatalog:elo",
+        "status": "benchmark"
+      },
+      "specialization": "Написание кода, авто-рефакторинг и работа с несколькими языками",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M2.5"
+    },
+    {
+      "model_id": "minimax-m2-7",
+      "name": "MiniMax-M2.7",
+      "organization": "MiniMax",
+      "role": "llm",
+      "license": "Modified MIT",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 204800,
+        "source": "catalog:llmCatalog:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 230.0,
+        "source": "catalog:llmCatalog:size",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": {
+        "value": 10.0,
+        "source": "catalog:llmCatalog:size_active",
+        "status": "catalog"
+      },
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "Q4_K_M",
+        "Q8_0",
+        "FP16"
+      ],
+      "compatible_engines": [
+        "vllm",
+        "sglang",
+        "llama.cpp",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 1407.0,
+        "source": "catalog:llmCatalog:elo",
+        "status": "benchmark"
+      },
+      "specialization": "Сложная системная инженерия ПО и взаимодействие нескольких агентов",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://www.minimax.io/models/text/m27"
+    },
+    {
+      "model_id": "Qwen/Qwen3.5-9B",
+      "name": "Qwen3.5-9B",
+      "organization": "Alibaba",
+      "role": "llm",
+      "license": "MIT",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 268288,
+        "source": "catalog:llmCatalog:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 9.0,
+        "source": "catalog:llmCatalog:size",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "Q4_K_M",
+        "Q8_0",
+        "FP16"
+      ],
+      "compatible_engines": [
+        "vllm",
+        "sglang",
+        "llama.cpp",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 1382.0,
+        "source": "catalog:llmCatalog:elo",
+        "status": "benchmark"
+      },
+      "specialization": "Отличный баланс для локальных ассистентов и мультимодальных чатов",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/Qwen/Qwen3.5-9B"
+    },
+    {
+      "model_id": "arcee-ai/Trinity-Large-Preview",
+      "name": "Trinity-Large-Preview",
+      "organization": "Arcee AI",
+      "role": "llm",
+      "license": "Apache 2.0",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 524288,
+        "source": "catalog:llmCatalog:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 398.0,
+        "source": "catalog:llmCatalog:size",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": {
+        "value": 13.0,
+        "source": "catalog:llmCatalog:size_active",
+        "status": "catalog"
+      },
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "Q4_K_M",
+        "Q8_0",
+        "FP16"
+      ],
+      "compatible_engines": [
+        "vllm",
+        "sglang",
+        "llama.cpp",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 1376.0,
+        "source": "catalog:llmCatalog:elo",
+        "status": "benchmark"
+      },
+      "specialization": "Интеллектуальные чат-боты, творческое письмо и ролевой отыгрыш",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/arcee-ai/Trinity-Large-Preview"
+    },
+    {
+      "model_id": "arcee-ai/Trinity-Large-TrueBase",
+      "name": "Trinity-Large-TrueBase",
+      "organization": "Arcee AI",
+      "role": "llm",
+      "license": "Apache 2.0",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 524288,
+        "source": "catalog:llmCatalog:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 398.0,
+        "source": "catalog:llmCatalog:size",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": {
+        "value": 13.0,
+        "source": "catalog:llmCatalog:size_active",
+        "status": "catalog"
+      },
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "Q4_K_M",
+        "Q8_0",
+        "FP16"
+      ],
+      "compatible_engines": [
+        "vllm",
+        "sglang",
+        "llama.cpp",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 1376.0,
+        "source": "catalog:llmCatalog:elo",
+        "status": "benchmark"
+      },
+      "specialization": "Сырой базовый чекпоинт для энтузиастов и глубокого дообучения (probing)",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/arcee-ai/Trinity-Large-TrueBase"
+    },
+    {
+      "model_id": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+      "name": "Llama-4-Scout-17B-16E-Instruct",
+      "organization": "Meta",
+      "role": "llm",
+      "license": "Llama 4 License",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 10485760,
+        "source": "catalog:llmCatalog:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 109.0,
+        "source": "catalog:llmCatalog:size",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": {
+        "value": 17.0,
+        "source": "catalog:llmCatalog:size_active",
+        "status": "catalog"
+      },
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "Q4_K_M",
+        "Q8_0",
+        "FP16"
+      ],
+      "compatible_engines": [
+        "vllm",
+        "sglang",
+        "llama.cpp",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 1368.0,
+        "source": "catalog:llmCatalog:elo",
+        "status": "benchmark"
+      },
+      "specialization": "Анализ гигантских кодовых баз и поиск по большим корпоративным базам знаний",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct"
+    },
+    {
+      "model_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+      "name": "Nemotron-3-Super-120B-A12B-BF16",
+      "organization": "NVIDIA",
+      "role": "llm",
+      "license": "Open Model License",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 1048576,
+        "source": "catalog:llmCatalog:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 120.0,
+        "source": "catalog:llmCatalog:size",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": {
+        "value": 12.0,
+        "source": "catalog:llmCatalog:size_active",
+        "status": "catalog"
+      },
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "Q4_K_M",
+        "Q8_0",
+        "FP16"
+      ],
+      "compatible_engines": [
+        "vllm",
+        "sglang",
+        "llama.cpp",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 1365.0,
+        "source": "catalog:llmCatalog:elo",
+        "status": "benchmark"
+      },
+      "specialization": "Длинные рабочие процессы, AI-исследователи и системные агенты",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
+    },
+    {
+      "model_id": "google/gemma-3-12b-it",
+      "name": "gemma-3-12b-it",
+      "organization": "Google",
+      "role": "llm",
+      "license": "Gemma Terms",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 131072,
+        "source": "catalog:llmCatalog:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 12.0,
+        "source": "catalog:llmCatalog:size",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "gguf"
+      ],
+      "supported_quantizations": [
+        "Q4_K_M",
+        "Q8_0",
+        "FP16"
+      ],
+      "compatible_engines": [
+        "vllm",
+        "sglang",
+        "llama.cpp",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 1365.0,
+        "source": "catalog:llmCatalog:elo",
+        "status": "benchmark"
+      },
+      "specialization": "Оптимальный баланс для локального развертывания и следования инструкциям",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/google/gemma-3-12b-it"
+    },
+    {
+      "model_id": "Qwen/Qwen3-Embedding-8B",
+      "name": "Qwen3-Embedding-8B",
+      "organization": "Alibaba",
+      "role": "embedding",
+      "license": "Apache 2.0",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 32768,
+        "source": "catalog:embeddingCatalog:contextWindow",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 8.0,
+        "source": "catalog:embeddingCatalog:params",
+        "status": "declared"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": {
+        "value": 4096,
+        "source": "catalog:embeddingCatalog:dimension",
+        "status": "catalog"
+      },
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "onnx"
+      ],
+      "supported_quantizations": [
+        "FP16",
+        "INT8"
+      ],
+      "compatible_engines": [
+        "tei",
+        "ollama",
+        "vllm"
+      ],
+      "quality_score": {
+        "value": 70.6,
+        "source": "catalog:embeddingCatalog:mteb",
+        "status": "benchmark"
+      },
+      "specialization": "Эмбеддинг (dim=4096)",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/Qwen/Qwen3-Embedding-8B"
+    },
+    {
+      "model_id": "nvidia/NV-Embed-v2",
+      "name": "NV-Embed-v2",
+      "organization": "Nvidia",
+      "role": "embedding",
+      "license": "CC BY-NC 4.0",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 32000,
+        "source": "catalog:embeddingCatalog:contextWindow",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 0.12,
+        "source": "catalog:embeddingCatalog:params",
+        "status": "estimated"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": {
+        "value": 4096,
+        "source": "catalog:embeddingCatalog:dimension",
+        "status": "catalog"
+      },
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "onnx"
+      ],
+      "supported_quantizations": [
+        "FP16",
+        "INT8"
+      ],
+      "compatible_engines": [
+        "tei",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 69.3,
+        "source": "catalog:embeddingCatalog:mteb",
+        "status": "benchmark"
+      },
+      "specialization": "Эмбеддинг (dim=4096)",
+      "domain_match": false,
+      "warnings": [
+        "requires_verification: количество параметров оценено по архитектуре энкодера"
+      ],
+      "source_url": "https://huggingface.co/nvidia/NV-Embed-v2"
+    },
+    {
+      "model_id": "BAAI/bge-m4-large",
+      "name": "bge-m4-large",
+      "organization": "BAAI",
+      "role": "embedding",
+      "license": "MIT",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 16384,
+        "source": "catalog:embeddingCatalog:contextWindow",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 0.335,
+        "source": "catalog:embeddingCatalog:params",
+        "status": "estimated"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": {
+        "value": 2048,
+        "source": "catalog:embeddingCatalog:dimension",
+        "status": "catalog"
+      },
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "onnx"
+      ],
+      "supported_quantizations": [
+        "FP16",
+        "INT8"
+      ],
+      "compatible_engines": [
+        "tei",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 68.5,
+        "source": "catalog:embeddingCatalog:mteb",
+        "status": "benchmark"
+      },
+      "specialization": "Эмбеддинг (dim=2048)",
+      "domain_match": false,
+      "warnings": [
+        "requires_verification: количество параметров оценено по архитектуре энкодера"
+      ],
+      "source_url": "https://github.com/FlagOpen/FlagEmbedding"
+    },
+    {
+      "model_id": "Alibaba-NLP/gte-Qwen2-7B-instruct",
+      "name": "gte-Qwen2-7B-instruct",
+      "organization": "Alibaba",
+      "role": "embedding",
+      "license": "Apache 2.0",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 32000,
+        "source": "catalog:embeddingCatalog:contextWindow",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 7.0,
+        "source": "catalog:embeddingCatalog:params",
+        "status": "declared"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": {
+        "value": 3584,
+        "source": "catalog:embeddingCatalog:dimension",
+        "status": "catalog"
+      },
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "onnx"
+      ],
+      "supported_quantizations": [
+        "FP16",
+        "INT8"
+      ],
+      "compatible_engines": [
+        "tei",
+        "ollama",
+        "vllm"
+      ],
+      "quality_score": {
+        "value": 68.4,
+        "source": "catalog:embeddingCatalog:mteb",
+        "status": "benchmark"
+      },
+      "specialization": "Эмбеддинг (dim=3584)",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/Alibaba-NLP/gte-Qwen2-7B-instruct"
+    },
+    {
+      "model_id": "BAAI/bge-multilingual-gemma2",
+      "name": "bge-multilingual-gemma2",
+      "organization": "BAAI",
+      "role": "embedding",
+      "license": "Gemma License",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 8192,
+        "source": "catalog:embeddingCatalog:contextWindow",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 9.24,
+        "source": "catalog:embeddingCatalog:params",
+        "status": "estimated"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": {
+        "value": 3584,
+        "source": "catalog:embeddingCatalog:dimension",
+        "status": "catalog"
+      },
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "onnx"
+      ],
+      "supported_quantizations": [
+        "FP16",
+        "INT8"
+      ],
+      "compatible_engines": [
+        "tei",
+        "ollama",
+        "vllm"
+      ],
+      "quality_score": {
+        "value": 67.5,
+        "source": "catalog:embeddingCatalog:mteb",
+        "status": "benchmark"
+      },
+      "specialization": "Эмбеддинг (dim=3584)",
+      "domain_match": false,
+      "warnings": [
+        "requires_verification: количество параметров оценено по архитектуре энкодера"
+      ],
+      "source_url": "https://huggingface.co/BAAI/bge-multilingual-gemma2"
+    },
+    {
+      "model_id": "GritLM/GritLM-7B",
+      "name": "GritLM-7B",
+      "organization": "GritLM",
+      "role": "embedding",
+      "license": "Apache 2.0",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 32768,
+        "source": "catalog:embeddingCatalog:contextWindow",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 7.0,
+        "source": "catalog:embeddingCatalog:params",
+        "status": "declared"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": {
+        "value": 4096,
+        "source": "catalog:embeddingCatalog:dimension",
+        "status": "catalog"
+      },
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "onnx"
+      ],
+      "supported_quantizations": [
+        "FP16",
+        "INT8"
+      ],
+      "compatible_engines": [
+        "tei",
+        "ollama",
+        "vllm"
+      ],
+      "quality_score": {
+        "value": 66.8,
+        "source": "catalog:embeddingCatalog:mteb",
+        "status": "benchmark"
+      },
+      "specialization": "Эмбеддинг (dim=4096)",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/GritLM/GritLM-7B"
+    },
+    {
+      "model_id": "intfloat/e5-mistral-7b-instruct",
+      "name": "intfloat/e5-mistral-7b-instruct",
+      "organization": "Microsoft",
+      "role": "embedding",
+      "license": "MIT",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 32768,
+        "source": "catalog:embeddingCatalog:contextWindow",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 7.0,
+        "source": "catalog:embeddingCatalog:params",
+        "status": "declared"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": {
+        "value": 4096,
+        "source": "catalog:embeddingCatalog:dimension",
+        "status": "catalog"
+      },
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "onnx"
+      ],
+      "supported_quantizations": [
+        "FP16",
+        "INT8"
+      ],
+      "compatible_engines": [
+        "tei",
+        "ollama",
+        "vllm"
+      ],
+      "quality_score": {
+        "value": 66.6,
+        "source": "catalog:embeddingCatalog:mteb",
+        "status": "benchmark"
+      },
+      "specialization": "Эмбеддинг (dim=4096)",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/intfloat/e5-mistral-7b-instruct"
+    },
+    {
+      "model_id": "jinaai/jina-embeddings-v3",
+      "name": "jina-embeddings-v3",
+      "organization": "Jina AI",
+      "role": "embedding",
+      "license": "CC BY-NC 4.0",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 8192,
+        "source": "catalog:embeddingCatalog:contextWindow",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 0.565,
+        "source": "catalog:embeddingCatalog:params",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": {
+        "value": 1024,
+        "source": "catalog:embeddingCatalog:dimension",
+        "status": "catalog"
+      },
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "onnx"
+      ],
+      "supported_quantizations": [
+        "FP16",
+        "INT8"
+      ],
+      "compatible_engines": [
+        "tei",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 65.0,
+        "source": "catalog:embeddingCatalog:mteb",
+        "status": "benchmark"
+      },
+      "specialization": "Эмбеддинг (dim=1024)",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/jinaai/jina-embeddings-v3"
+    },
+    {
+      "model_id": "BAAI/bge-m3",
+      "name": "bge-m3",
+      "organization": "BAAI",
+      "role": "embedding",
+      "license": "MIT",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 8192,
+        "source": "catalog:embeddingCatalog:contextWindow",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 0.565,
+        "source": "catalog:embeddingCatalog:params",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": {
+        "value": 1024,
+        "source": "catalog:embeddingCatalog:dimension",
+        "status": "catalog"
+      },
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "onnx"
+      ],
+      "supported_quantizations": [
+        "FP16",
+        "INT8"
+      ],
+      "compatible_engines": [
+        "tei",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 64.1,
+        "source": "catalog:embeddingCatalog:mteb",
+        "status": "benchmark"
+      },
+      "specialization": "Эмбеддинг (dim=1024)",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/BAAI/bge-m3"
+    },
+    {
+      "model_id": "Alibaba-NLP/gte-multilingual-base",
+      "name": "gte-multilingual-base",
+      "organization": "Alibaba",
+      "role": "embedding",
+      "license": "Apache 2.0",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 8192,
+        "source": "catalog:embeddingCatalog:contextWindow",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 0.278,
+        "source": "catalog:embeddingCatalog:params",
+        "status": "estimated"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": {
+        "value": 768,
+        "source": "catalog:embeddingCatalog:dimension",
+        "status": "catalog"
+      },
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "onnx"
+      ],
+      "supported_quantizations": [
+        "FP16",
+        "INT8"
+      ],
+      "compatible_engines": [
+        "tei",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 63.2,
+        "source": "catalog:embeddingCatalog:mteb",
+        "status": "benchmark"
+      },
+      "specialization": "Эмбеддинг (dim=768)",
+      "domain_match": false,
+      "warnings": [
+        "requires_verification: количество параметров оценено по архитектуре энкодера"
+      ],
+      "source_url": "https://huggingface.co/Alibaba-NLP/gte-multilingual-base"
+    },
+    {
+      "model_id": "ibm-granite/granite-embedding-278m-multilingual",
+      "name": "granite-embedding-278m-multilingual",
+      "organization": "IBM",
+      "role": "embedding",
+      "license": "Apache 2.0",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 8192,
+        "source": "catalog:embeddingCatalog:contextWindow",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 0.278,
+        "source": "catalog:embeddingCatalog:params",
+        "status": "declared"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": {
+        "value": 768,
+        "source": "catalog:embeddingCatalog:dimension",
+        "status": "catalog"
+      },
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "onnx"
+      ],
+      "supported_quantizations": [
+        "FP16",
+        "INT8"
+      ],
+      "compatible_engines": [
+        "tei",
+        "ollama"
+      ],
+      "quality_score": {
+        "value": 62.5,
+        "source": "catalog:embeddingCatalog:mteb",
+        "status": "benchmark"
+      },
+      "specialization": "Эмбеддинг (dim=768)",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/ibm-granite/granite-embedding-278m-multilingual"
+    },
+    {
+      "model_id": "jinaai/jina-embeddings-v5-omni-small",
+      "name": "jina-embeddings-v5-omni-small",
+      "organization": "jinaai",
+      "role": "embedding",
+      "license": "cc-by-nc-4.0",
+      "languages": [
+        "multilingual"
+      ],
+      "context_length": {
+        "value": 32768,
+        "source": "https://huggingface.co/jinaai/jina-embeddings-v5-omni-small/blob/main/config.json",
+        "status": "declared"
+      },
+      "parameters_count_b": {
+        "value": null,
+        "source": "https://huggingface.co/jinaai/jina-embeddings-v5-omni-small",
+        "status": "unknown"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors"
+      ],
+      "supported_quantizations": [
+        "FP16"
+      ],
+      "compatible_engines": [
+        "tei",
+        "vllm"
+      ],
+      "quality_score": null,
+      "specialization": "Hugging Face (feature-extraction)",
+      "domain_match": false,
+      "warnings": [
+        "данные о количестве параметров не указаны в карточке модели"
+      ],
+      "source_url": "https://huggingface.co/jinaai/jina-embeddings-v5-omni-small"
+    },
+    {
+      "model_id": "coreai-community/Granite-Embedding-97M-Multilingual-R2-CoreAI",
+      "name": "Granite-Embedding-97M-Multilingual-R2-CoreAI",
+      "organization": "coreai-community",
+      "role": "embedding",
+      "license": "apache-2.0",
+      "languages": [
+        "multilingual"
+      ],
+      "context_length": {
+        "value": 32768,
+        "source": "https://huggingface.co/coreai-community/Granite-Embedding-97M-Multilingual-R2-CoreAI/blob/main/config.json",
+        "status": "declared"
+      },
+      "parameters_count_b": {
+        "value": 0.097,
+        "source": "https://huggingface.co/coreai-community/Granite-Embedding-97M-Multilingual-R2-CoreAI",
+        "status": "declared"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors"
+      ],
+      "supported_quantizations": [
+        "FP16"
+      ],
+      "compatible_engines": [
+        "tei"
+      ],
+      "quality_score": null,
+      "specialization": "Hugging Face (feature-extraction)",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/coreai-community/Granite-Embedding-97M-Multilingual-R2-CoreAI"
+    },
+    {
+      "model_id": "luluw/NandiBERT-450M-49k-en-ne-trim",
+      "name": "NandiBERT-450M-49k-en-ne-trim",
+      "organization": "luluw",
+      "role": "embedding",
+      "license": "apache-2.0",
+      "languages": [
+        "multilingual"
+      ],
+      "context_length": {
+        "value": 32768,
+        "source": "https://huggingface.co/luluw/NandiBERT-450M-49k-en-ne-trim/blob/main/config.json",
+        "status": "declared"
+      },
+      "parameters_count_b": {
+        "value": 0.45,
+        "source": "https://huggingface.co/luluw/NandiBERT-450M-49k-en-ne-trim",
+        "status": "declared"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors"
+      ],
+      "supported_quantizations": [
+        "FP16"
+      ],
+      "compatible_engines": [
+        "tei"
+      ],
+      "quality_score": null,
+      "specialization": "Hugging Face (feature-extraction)",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/luluw/NandiBERT-450M-49k-en-ne-trim"
+    },
+    {
+      "model_id": "BAAI/bge-reranker-v2-gemma",
+      "name": "bge-reranker-v2-gemma",
+      "organization": "BAAI",
+      "role": "reranker",
+      "license": "Gemma License",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 8192,
+        "source": "catalog:rerankers:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 2.51,
+        "source": "catalog:rerankers:params",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "onnx"
+      ],
+      "supported_quantizations": [
+        "FP16",
+        "INT8"
+      ],
+      "compatible_engines": [
+        "tei",
+        "vllm"
+      ],
+      "quality_score": {
+        "value": 71.5,
+        "source": "catalog:rerankers:mteb",
+        "status": "benchmark"
+      },
+      "specialization": "Тяжелый LLM-based реранкер максимальной точности",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/BAAI/bge-reranker-v2-gemma"
+    },
+    {
+      "model_id": "BAAI/bge-reranker-v2-m3",
+      "name": "bge-reranker-v2-m3",
+      "organization": "BAAI",
+      "role": "reranker",
+      "license": "Apache 2.0",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 8192,
+        "source": "catalog:rerankers:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 0.568,
+        "source": "catalog:rerankers:params",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "onnx"
+      ],
+      "supported_quantizations": [
+        "FP16",
+        "INT8"
+      ],
+      "compatible_engines": [
+        "tei"
+      ],
+      "quality_score": {
+        "value": 69.2,
+        "source": "catalog:rerankers:mteb",
+        "status": "benchmark"
+      },
+      "specialization": "Мультиязычный cross-encoder реранкер для гибридного RAG",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/BAAI/bge-reranker-v2-m3"
+    },
+    {
+      "model_id": "Alibaba-NLP/gte-multilingual-reranker-base",
+      "name": "gte-multilingual-reranker-base",
+      "organization": "Alibaba",
+      "role": "reranker",
+      "license": "Apache 2.0",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 8192,
+        "source": "catalog:rerankers:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 0.306,
+        "source": "catalog:rerankers:params",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "onnx"
+      ],
+      "supported_quantizations": [
+        "FP16",
+        "INT8"
+      ],
+      "compatible_engines": [
+        "tei"
+      ],
+      "quality_score": {
+        "value": 67.4,
+        "source": "catalog:rerankers:mteb",
+        "status": "benchmark"
+      },
+      "specialization": "Легковесный мультиязычный реранкер с поддержкой длинного контекста",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/Alibaba-NLP/gte-multilingual-reranker-base"
+    },
+    {
+      "model_id": "BAAI/bge-reranker-large",
+      "name": "bge-reranker-large",
+      "organization": "BAAI",
+      "role": "reranker",
+      "license": "MIT",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 512,
+        "source": "catalog:rerankers:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 0.56,
+        "source": "catalog:rerankers:params",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "onnx"
+      ],
+      "supported_quantizations": [
+        "FP16",
+        "INT8"
+      ],
+      "compatible_engines": [
+        "tei"
+      ],
+      "quality_score": {
+        "value": 67.1,
+        "source": "catalog:rerankers:mteb",
+        "status": "benchmark"
+      },
+      "specialization": "Классический надежный cross-encoder для стандартных чанков 512 токенов",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/BAAI/bge-reranker-large"
+    },
+    {
+      "model_id": "jinaai/jina-reranker-v2-base-multilingual",
+      "name": "jina-reranker-v2-base-multilingual",
+      "organization": "Jina AI",
+      "role": "reranker",
+      "license": "CC BY-NC 4.0",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "context_length": {
+        "value": 1024,
+        "source": "catalog:rerankers:context",
+        "status": "catalog"
+      },
+      "parameters_count_b": {
+        "value": 0.278,
+        "source": "catalog:rerankers:params",
+        "status": "catalog"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors",
+        "onnx"
+      ],
+      "supported_quantizations": [
+        "FP16",
+        "INT8"
+      ],
+      "compatible_engines": [
+        "tei"
+      ],
+      "quality_score": {
+        "value": 66.8,
+        "source": "catalog:rerankers:mteb",
+        "status": "benchmark"
+      },
+      "specialization": "Высокоскоростной реранкер с поддержкой русского и английского языков",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/jinaai/jina-reranker-v2-base-multilingual"
+    },
+    {
+      "model_id": "nvidia/Nemotron-3.5-Rerank-8B-BF16",
+      "name": "Nemotron-3.5-Rerank-8B-BF16",
+      "organization": "nvidia",
+      "role": "reranker",
+      "license": "other",
+      "languages": [
+        "multilingual"
+      ],
+      "context_length": {
+        "value": 262144,
+        "source": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-BF16/blob/main/config.json",
+        "status": "declared"
+      },
+      "parameters_count_b": {
+        "value": 8.0,
+        "source": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-BF16",
+        "status": "declared"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors"
+      ],
+      "supported_quantizations": [
+        "FP16"
+      ],
+      "compatible_engines": [
+        "tei",
+        "vllm"
+      ],
+      "quality_score": null,
+      "specialization": "Hugging Face (text-classification)",
+      "domain_match": false,
+      "warnings": [],
+      "source_url": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-BF16"
+    },
+    {
+      "model_id": "nokkela-ai/bge-reranker-v2-m3",
+      "name": "bge-reranker-v2-m3",
+      "organization": "nokkela-ai",
+      "role": "reranker",
+      "license": "apache-2.0",
+      "languages": [
+        "multilingual"
+      ],
+      "context_length": {
+        "value": 8194,
+        "source": "https://huggingface.co/nokkela-ai/bge-reranker-v2-m3/blob/main/config.json",
+        "status": "declared"
+      },
+      "parameters_count_b": {
+        "value": null,
+        "source": "https://huggingface.co/nokkela-ai/bge-reranker-v2-m3",
+        "status": "unknown"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors"
+      ],
+      "supported_quantizations": [
+        "FP16"
+      ],
+      "compatible_engines": [
+        "tei"
+      ],
+      "quality_score": null,
+      "specialization": "Hugging Face (text-classification)",
+      "domain_match": false,
+      "warnings": [
+        "данные о количестве параметров не указаны в карточке модели"
+      ],
+      "source_url": "https://huggingface.co/nokkela-ai/bge-reranker-v2-m3"
+    },
+    {
+      "model_id": "BAAI/bge-reranker-v2.5-gemma2-lightweight",
+      "name": "bge-reranker-v2.5-gemma2-lightweight",
+      "organization": "BAAI",
+      "role": "reranker",
+      "license": "gemma",
+      "languages": [
+        "multilingual"
+      ],
+      "context_length": {
+        "value": 8192,
+        "source": "https://huggingface.co/BAAI/bge-reranker-v2.5-gemma2-lightweight/blob/main/config.json",
+        "status": "declared"
+      },
+      "parameters_count_b": {
+        "value": null,
+        "source": "https://huggingface.co/BAAI/bge-reranker-v2.5-gemma2-lightweight",
+        "status": "unknown"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors"
+      ],
+      "supported_quantizations": [
+        "FP16"
+      ],
+      "compatible_engines": [
+        "tei"
+      ],
+      "quality_score": null,
+      "specialization": "Hugging Face (text-classification)",
+      "domain_match": false,
+      "warnings": [
+        "данные о количестве параметров не указаны в карточке модели"
+      ],
+      "source_url": "https://huggingface.co/BAAI/bge-reranker-v2.5-gemma2-lightweight"
+    },
+    {
+      "model_id": "Horizon-Labs/multilingual-reranker-small",
+      "name": "multilingual-reranker-small",
+      "organization": "Horizon-Labs",
+      "role": "reranker",
+      "license": "apache-2.0",
+      "languages": [
+        "multilingual"
+      ],
+      "context_length": {
+        "value": 8192,
+        "source": "https://huggingface.co/Horizon-Labs/multilingual-reranker-small/blob/main/config.json",
+        "status": "declared"
+      },
+      "parameters_count_b": {
+        "value": null,
+        "source": "https://huggingface.co/Horizon-Labs/multilingual-reranker-small",
+        "status": "unknown"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors"
+      ],
+      "supported_quantizations": [
+        "FP16"
+      ],
+      "compatible_engines": [
+        "tei"
+      ],
+      "quality_score": null,
+      "specialization": "Hugging Face (text-classification)",
+      "domain_match": false,
+      "warnings": [
+        "данные о количестве параметров не указаны в карточке модели"
+      ],
+      "source_url": "https://huggingface.co/Horizon-Labs/multilingual-reranker-small"
+    },
+    {
+      "model_id": "BAAI/bge-reranker-v2-minicpm-layerwise",
+      "name": "bge-reranker-v2-minicpm-layerwise",
+      "organization": "BAAI",
+      "role": "reranker",
+      "license": "apache-2.0",
+      "languages": [
+        "multilingual"
+      ],
+      "context_length": {
+        "value": 2048,
+        "source": "https://huggingface.co/BAAI/bge-reranker-v2-minicpm-layerwise/blob/main/config.json",
+        "status": "declared"
+      },
+      "parameters_count_b": {
+        "value": null,
+        "source": "https://huggingface.co/BAAI/bge-reranker-v2-minicpm-layerwise",
+        "status": "unknown"
+      },
+      "active_parameters_count_b": null,
+      "embedding_dimension": null,
+      "is_local_compatible": true,
+      "is_context_sufficient": true,
+      "supported_formats": [
+        "safetensors"
+      ],
+      "supported_quantizations": [
+        "FP16"
+      ],
+      "compatible_engines": [
+        "tei"
+      ],
+      "quality_score": null,
+      "specialization": "Hugging Face (text-classification)",
+      "domain_match": false,
+      "warnings": [
+        "данные о количестве параметров не указаны в карточке модели"
+      ],
+      "source_url": "https://huggingface.co/BAAI/bge-reranker-v2-minicpm-layerwise"
+    }
+  ],
+  "is_pipeline_viable": true,
+  "model_sets": [
+    {
+      "set_name": "Primary_Quality",
+      "llm": {
+        "model_id": "Qwen/Qwen3.5-27B",
+        "name": "Qwen3.5-27B",
+        "organization": "Alibaba",
+        "role": "llm",
+        "license": "MIT",
+        "languages": [
+          "ru",
+          "en"
+        ],
+        "context_length": {
+          "value": 268288,
+          "source": "catalog:llmCatalog:context",
+          "status": "catalog"
+        },
+        "parameters_count_b": {
+          "value": 27.0,
+          "source": "catalog:llmCatalog:size",
+          "status": "catalog"
+        },
+        "active_parameters_count_b": null,
+        "embedding_dimension": null,
+        "is_local_compatible": true,
+        "is_context_sufficient": true,
+        "supported_formats": [
+          "safetensors",
+          "gguf"
+        ],
+        "supported_quantizations": [
+          "Q4_K_M",
+          "Q8_0",
+          "FP16"
+        ],
+        "compatible_engines": [
+          "vllm",
+          "sglang",
+          "llama.cpp",
+          "ollama"
+        ],
+        "quality_score": {
+          "value": 1435.0,
+          "source": "catalog:llmCatalog:elo",
+          "status": "benchmark"
+        },
+        "specialization": "Эффективные рассуждения и мультимодальные инструкции среднего уровня",
+        "domain_match": true,
+        "warnings": [],
+        "source_url": "https://huggingface.co/Qwen/Qwen3.5-27B"
+      },
+      "embedding": {
+        "model_id": "Qwen/Qwen3-Embedding-8B",
+        "name": "Qwen3-Embedding-8B",
+        "organization": "Alibaba",
+        "role": "embedding",
+        "license": "Apache 2.0",
+        "languages": [
+          "ru",
+          "en"
+        ],
+        "context_length": {
+          "value": 32768,
+          "source": "catalog:embeddingCatalog:contextWindow",
+          "status": "catalog"
+        },
+        "parameters_count_b": {
+          "value": 8.0,
+          "source": "catalog:embeddingCatalog:params",
+          "status": "declared"
+        },
+        "active_parameters_count_b": null,
+        "embedding_dimension": {
+          "value": 4096,
+          "source": "catalog:embeddingCatalog:dimension",
+          "status": "catalog"
+        },
+        "is_local_compatible": true,
+        "is_context_sufficient": true,
+        "supported_formats": [
+          "safetensors",
+          "onnx"
+        ],
+        "supported_quantizations": [
+          "FP16",
+          "INT8"
+        ],
+        "compatible_engines": [
+          "tei",
+          "ollama",
+          "vllm"
+        ],
+        "quality_score": {
+          "value": 70.6,
+          "source": "catalog:embeddingCatalog:mteb",
+          "status": "benchmark"
+        },
+        "specialization": "Эмбеддинг (dim=4096)",
+        "domain_match": false,
+        "warnings": [],
+        "source_url": "https://huggingface.co/Qwen/Qwen3-Embedding-8B"
+      },
+      "reranker": {
+        "model_id": "BAAI/bge-reranker-v2-gemma",
+        "name": "bge-reranker-v2-gemma",
+        "organization": "BAAI",
+        "role": "reranker",
+        "license": "Gemma License",
+        "languages": [
+          "ru",
+          "en"
+        ],
+        "context_length": {
+          "value": 8192,
+          "source": "catalog:rerankers:context",
+          "status": "catalog"
+        },
+        "parameters_count_b": {
+          "value": 2.51,
+          "source": "catalog:rerankers:params",
+          "status": "catalog"
+        },
+        "active_parameters_count_b": null,
+        "embedding_dimension": null,
+        "is_local_compatible": true,
+        "is_context_sufficient": true,
+        "supported_formats": [
+          "safetensors",
+          "onnx"
+        ],
+        "supported_quantizations": [
+          "FP16",
+          "INT8"
+        ],
+        "compatible_engines": [
+          "tei",
+          "vllm"
+        ],
+        "quality_score": {
+          "value": 71.5,
+          "source": "catalog:rerankers:mteb",
+          "status": "benchmark"
+        },
+        "specialization": "Тяжелый LLM-based реранкер максимальной точности",
+        "domain_match": false,
+        "warnings": [],
+        "source_url": "https://huggingface.co/BAAI/bge-reranker-v2-gemma"
+      },
+      "estimated_total_vram_gb": 38.57,
+      "rationale": "Основная конфигурация максимального качества в пределах лимита (38.57 ГБ при ресурсах VRAM=24.0 ГБ, RAM=64.0 ГБ)."
+    },
+    {
+      "set_name": "Economic_Memory",
+      "llm": {
+        "model_id": "Qwen/Qwen3.5-9B",
+        "name": "Qwen3.5-9B",
+        "organization": "Alibaba",
+        "role": "llm",
+        "license": "MIT",
+        "languages": [
+          "ru",
+          "en"
+        ],
+        "context_length": {
+          "value": 268288,
+          "source": "catalog:llmCatalog:context",
+          "status": "catalog"
+        },
+        "parameters_count_b": {
+          "value": 9.0,
+          "source": "catalog:llmCatalog:size",
+          "status": "catalog"
+        },
+        "active_parameters_count_b": null,
+        "embedding_dimension": null,
+        "is_local_compatible": true,
+        "is_context_sufficient": true,
+        "supported_formats": [
+          "safetensors",
+          "gguf"
+        ],
+        "supported_quantizations": [
+          "Q4_K_M",
+          "Q8_0",
+          "FP16"
+        ],
+        "compatible_engines": [
+          "vllm",
+          "sglang",
+          "llama.cpp",
+          "ollama"
+        ],
+        "quality_score": {
+          "value": 1382.0,
+          "source": "catalog:llmCatalog:elo",
+          "status": "benchmark"
+        },
+        "specialization": "Отличный баланс для локальных ассистентов и мультимодальных чатов",
+        "domain_match": false,
+        "warnings": [],
+        "source_url": "https://huggingface.co/Qwen/Qwen3.5-9B"
+      },
+      "embedding": {
+        "model_id": "coreai-community/Granite-Embedding-97M-Multilingual-R2-CoreAI",
+        "name": "Granite-Embedding-97M-Multilingual-R2-CoreAI",
+        "organization": "coreai-community",
+        "role": "embedding",
+        "license": "apache-2.0",
+        "languages": [
+          "multilingual"
+        ],
+        "context_length": {
+          "value": 32768,
+          "source": "https://huggingface.co/coreai-community/Granite-Embedding-97M-Multilingual-R2-CoreAI/blob/main/config.json",
+          "status": "declared"
+        },
+        "parameters_count_b": {
+          "value": 0.097,
+          "source": "https://huggingface.co/coreai-community/Granite-Embedding-97M-Multilingual-R2-CoreAI",
+          "status": "declared"
+        },
+        "active_parameters_count_b": null,
+        "embedding_dimension": null,
+        "is_local_compatible": true,
+        "is_context_sufficient": true,
+        "supported_formats": [
+          "safetensors"
+        ],
+        "supported_quantizations": [
+          "FP16"
+        ],
+        "compatible_engines": [
+          "tei"
+        ],
+        "quality_score": null,
+        "specialization": "Hugging Face (feature-extraction)",
+        "domain_match": false,
+        "warnings": [],
+        "source_url": "https://huggingface.co/coreai-community/Granite-Embedding-97M-Multilingual-R2-CoreAI"
+      },
+      "reranker": {
+        "model_id": "jinaai/jina-reranker-v2-base-multilingual",
+        "name": "jina-reranker-v2-base-multilingual",
+        "organization": "Jina AI",
+        "role": "reranker",
+        "license": "CC BY-NC 4.0",
+        "languages": [
+          "ru",
+          "en"
+        ],
+        "context_length": {
+          "value": 1024,
+          "source": "catalog:rerankers:context",
+          "status": "catalog"
+        },
+        "parameters_count_b": {
+          "value": 0.278,
+          "source": "catalog:rerankers:params",
+          "status": "catalog"
+        },
+        "active_parameters_count_b": null,
+        "embedding_dimension": null,
+        "is_local_compatible": true,
+        "is_context_sufficient": true,
+        "supported_formats": [
+          "safetensors",
+          "onnx"
+        ],
+        "supported_quantizations": [
+          "FP16",
+          "INT8"
+        ],
+        "compatible_engines": [
+          "tei"
+        ],
+        "quality_score": {
+          "value": 66.8,
+          "source": "catalog:rerankers:mteb",
+          "status": "benchmark"
+        },
+        "specialization": "Высокоскоростной реранкер с поддержкой русского и английского языков",
+        "domain_match": false,
+        "warnings": [],
+        "source_url": "https://huggingface.co/jinaai/jina-reranker-v2-base-multilingual"
+      },
+      "estimated_total_vram_gb": 6.6,
+      "rationale": "Экономичная конфигурация с минимальной оценочной памятью (6.60 ГБ) и запасом под KV-кэш."
+    }
+  ],
+  "rejected_reasons": [
+    "Вариант 2 (Qwen3.5-27B + NV-Embed-v2 + bge-reranker-v2-gemma): уступает выбранным комплектам по соотношению качества и памяти (22.81 ГБ).",
+    "Вариант 3 (Qwen3.5-27B + Qwen3-Embedding-8B + bge-reranker-v2-m3): уступает выбранным комплектам по соотношению качества и памяти (34.69 ГБ).",
+    "Вариант 4 (Qwen3.5-27B + bge-m4-large + bge-reranker-v2-gemma): уступает выбранным комплектам по соотношению качества и памяти (23.24 ГБ).",
+    "Вариант 5 (Qwen3.5-27B + gte-Qwen2-7B-instruct + bge-reranker-v2-gemma): уступает выбранным комплектам по соотношению качества и памяти (36.57 ГБ).",
+    "Вариант 6 (Qwen3.5-27B + Qwen3-Embedding-8B + gte-multilingual-reranker-base): уступает выбранным комплектам по соотношению качества и памяти (34.16 ГБ).",
+    "Вариант 7 (Qwen3.5-27B + Qwen3-Embedding-8B + bge-reranker-large): уступает выбранным комплектам по соотношению качества и памяти (34.67 ГБ).",
+    "Вариант 8 (Qwen3.5-27B + NV-Embed-v2 + bge-reranker-v2-m3): уступает выбранным комплектам по соотношению качества и памяти (18.93 ГБ).",
+    "Вариант 9 (Qwen3.5-27B + Qwen3-Embedding-8B + jina-reranker-v2-base-multilingual): уступает выбранным комплектам по соотношению качества и памяти (34.11 ГБ).",
+    "Вариант 10 (Qwen3.5-27B + bge-multilingual-gemma2 + bge-reranker-v2-gemma): уступает выбранным комплектам по соотношению качества и памяти (41.05 ГБ).",
+    "Вариант 12 (Qwen3.5-9B + NV-Embed-v2 + jina-reranker-v2-base-multilingual): уступает выбранным комплектам по соотношению качества и памяти (6.65 ГБ)."
+  ],
+  "deployment_plan": {
+    "project_id": "67",
+    "status": "planned",
+    "primary": {
+      "id": "Economic_Memory|llama.cpp|fp16|cpu.cpu.cpu|context=8192|parallel=3",
+      "model_set_id": "Economic_Memory",
+      "model_set_score": 0.85,
+      "context_length": 8192,
+      "parallel_sessions": 3,
+      "llm": {
+        "role": "llm",
+        "model_id": "Qwen/Qwen3.5-9B",
+        "device": "cpu",
+        "engine": "llama.cpp",
+        "precision": "fp16",
+        "quantization": "fp16",
+        "weight_format": "gguf",
+        "parameters": {
+          "ctx_size": 24576,
+          "parallel": 3,
+          "n_gpu_layers": 0
+        },
+        "command": [
+          "llama-server",
+          "--model",
+          "<PATH_TO_GGUF>",
+          "--ctx-size",
+          "24576",
+          "--parallel",
+          "3",
+          "--n-gpu-layers",
+          "0"
+        ],
+        "notes": [
+          "Для GGUF укажите реальный local_path; контекст в llama.cpp общий для слотов."
+        ]
+      },
+      "embedding": {
+        "role": "embedding",
+        "model_id": "coreai-community/Granite-Embedding-97M-Multilingual-R2-CoreAI",
+        "device": "cpu",
+        "engine": "tei",
+        "precision": "fp16",
+        "quantization": "fp16",
+        "weight_format": "safetensors",
+        "parameters": {
+          "max_concurrent_requests": 8,
+          "max_batch_requests": 16
+        },
+        "command": [
+          "text-embeddings-router",
+          "--model-id",
+          "coreai-community/Granite-Embedding-97M-Multilingual-R2-CoreAI",
+          "--max-concurrent-requests",
+          "8",
+          "--max-batch-requests",
+          "16"
+        ],
+        "notes": [
+          "Проверить поддержку архитектуры и CPU/CUDA-образа TEI на целевом сервере."
+        ]
+      },
+      "reranker": {
+        "role": "reranker",
+        "model_id": "jinaai/jina-reranker-v2-base-multilingual",
+        "device": "cpu",
+        "engine": "tei",
+        "precision": "fp16",
+        "quantization": "fp16",
+        "weight_format": "safetensors",
+        "parameters": {
+          "max_concurrent_requests": 8,
+          "max_batch_requests": 8
+        },
+        "command": [
+          "text-embeddings-router",
+          "--model-id",
+          "jinaai/jina-reranker-v2-base-multilingual",
+          "--max-concurrent-requests",
+          "8",
+          "--max-batch-requests",
+          "8"
+        ],
+        "notes": [
+          "Проверить поддержку архитектуры и CPU/CUDA-образа TEI на целевом сервере."
+        ]
+      },
+      "memory": {
+        "units": "GiB (binary units)",
+        "factors": [
+          {
+            "name": "llm_weights",
+            "value_gb": 18.77546,
+            "formula": "parameters_b * 1e9 * bits / 8 / 2**30 * 1.12",
+            "inputs": {
+              "params_b": 9.0,
+              "bits": 16,
+              "overhead": 1.12
+            },
+            "source": "heuristic: +12% serialization/packing overhead",
+            "status": "estimated"
+          },
+          {
+            "name": "embedding_weights",
+            "value_gb": 0.20236,
+            "formula": "parameters_b * 1e9 * bits / 8 / 2**30 * 1.12",
+            "inputs": {
+              "params_b": 0.097,
+              "bits": 16,
+              "overhead": 1.12
+            },
+            "source": "heuristic: +12% serialization/packing overhead",
+            "status": "estimated"
+          },
+          {
+            "name": "reranker_weights",
+            "value_gb": 0.57995,
+            "formula": "parameters_b * 1e9 * bits / 8 / 2**30 * 1.12",
+            "inputs": {
+              "params_b": 0.278,
+              "bits": 16,
+              "overhead": 1.12
+            },
+            "source": "heuristic: +12% serialization/packing overhead",
+            "status": "estimated"
+          },
+          {
+            "name": "llm_kv_cache",
+            "value_gb": 1.89235,
+            "formula": "kv_gb_per_1k * context / 1000 * parallel * 1.1",
+            "inputs": {
+              "kv_gb_per_1k": 0.07,
+              "context": 8192,
+              "parallel": 3
+            },
+            "source": "candidate KV metadata +10%",
+            "status": "estimated"
+          },
+          {
+            "name": "runtime_gpu",
+            "value_gb": 0.0,
+            "formula": "0.9 per LLM + 0.35 per TEI on GPU",
+            "inputs": {
+              "placement": [
+                "cpu",
+                "cpu",
+                "cpu"
+              ]
+            },
+            "source": "runtime heuristic",
+            "status": "estimated"
+          },
+          {
+            "name": "runtime_cpu",
+            "value_gb": 1.2,
+            "formula": "0.6 per LLM + 0.3 per TEI on CPU",
+            "inputs": {
+              "placement": [
+                "cpu",
+                "cpu",
+                "cpu"
+              ]
+            },
+            "source": "runtime heuristic",
+            "status": "estimated"
+          },
+          {
+            "name": "embedding_batch",
+            "value_gb": 0.26,
+            "formula": "0.1 + batch_size * 0.01",
+            "inputs": {
+              "batch_size": 16
+            },
+            "source": "batch heuristic",
+            "status": "estimated"
+          },
+          {
+            "name": "reranker_batch",
+            "value_gb": 0.22,
+            "formula": "0.1 + batch_size * 0.015",
+            "inputs": {
+              "batch_size": 8
+            },
+            "source": "batch heuristic",
+            "status": "estimated"
+          },
+          {
+            "name": "vram_safety",
+            "value_gb": 2.88,
+            "formula": "max(1, 0.12 * largest_gpu_vram) + reserved_vram",
+            "inputs": {
+              "vram": 24.0,
+              "reserved_vram": 0.0
+            },
+            "source": "safety heuristic",
+            "status": "estimated"
+          },
+          {
+            "name": "ram_safety",
+            "value_gb": 10.4,
+            "formula": "max(2, 0.10 * RAM) + reserved_ram",
+            "inputs": {
+              "ram": 64.0,
+              "reserved_ram": 4.0
+            },
+            "source": "OS/reserve heuristic",
+            "status": "estimated"
+          }
+        ],
+        "required_vram_gb": 2.88,
+        "available_vram_gb": 24.0,
+        "required_ram_gb": 33.5301,
+        "available_ram_gb": 64.0,
+        "fit_by_estimate": true,
+        "requires_verification": true,
+        "assumptions": [
+          "GiB (not decimal GB); input *_gb assumed GiB",
+          "All 3 models loaded concurrently; no model replication",
+          "One physical GPU; no unverified summing of multiple GPUs",
+          "KV cache FP16; batch/runtime/safety are heuristics",
+          "Measurements and model-engine compatibility must be checked on hardware"
+        ]
+      },
+      "status": "estimated_fit",
+      "explanation": "Комплект Economic_Memory: Qwen/Qwen3.5-9B + coreai-community/Granite-Embedding-97M-Multilingual-R2-CoreAI + jinaai/jina-reranker-v2-base-multilingual. LLM engine=llama.cpp, quant=fp16, размещение ('cpu', 'cpu', 'cpu'), контекст 8192, сессий 3. Оценка VRAM 2.88 GiB и RAM 33.5301 GiB; фактический запуск требует проверки.",
+      "warnings": [
+        "CPU размещение может существенно увеличить latency"
+      ],
+      "sources": [
+        "https://huggingface.co/Qwen/Qwen3.5-9B",
+        "https://huggingface.co/coreai-community/Granite-Embedding-97M-Multilingual-R2-CoreAI",
+        "https://huggingface.co/jinaai/jina-reranker-v2-base-multilingual",
+        "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md",
+        "https://huggingface.co/docs/text-embeddings-inference/en/cli_arguments"
+      ]
+    },
+    "fallback": {
+      "id": "Economic_Memory|llama.cpp|q4_k_m|cpu.cpu.cpu|context=8192|parallel=3",
+      "model_set_id": "Economic_Memory",
+      "model_set_score": 0.85,
+      "context_length": 8192,
+      "parallel_sessions": 3,
+      "llm": {
+        "role": "llm",
+        "model_id": "Qwen/Qwen3.5-9B",
+        "device": "cpu",
+        "engine": "llama.cpp",
+        "precision": "fp16",
+        "quantization": "q4_k_m",
+        "weight_format": "gguf",
+        "parameters": {
+          "ctx_size": 24576,
+          "parallel": 3,
+          "n_gpu_layers": 0
+        },
+        "command": [
+          "llama-server",
+          "--model",
+          "<PATH_TO_GGUF>",
+          "--ctx-size",
+          "24576",
+          "--parallel",
+          "3",
+          "--n-gpu-layers",
+          "0"
+        ],
+        "notes": [
+          "Для GGUF укажите реальный local_path; контекст в llama.cpp общий для слотов."
+        ]
+      },
+      "embedding": {
+        "role": "embedding",
+        "model_id": "coreai-community/Granite-Embedding-97M-Multilingual-R2-CoreAI",
+        "device": "cpu",
+        "engine": "tei",
+        "precision": "fp16",
+        "quantization": "fp16",
+        "weight_format": "safetensors",
+        "parameters": {
+          "max_concurrent_requests": 8,
+          "max_batch_requests": 16
+        },
+        "command": [
+          "text-embeddings-router",
+          "--model-id",
+          "coreai-community/Granite-Embedding-97M-Multilingual-R2-CoreAI",
+          "--max-concurrent-requests",
+          "8",
+          "--max-batch-requests",
+          "16"
+        ],
+        "notes": [
+          "Проверить поддержку архитектуры и CPU/CUDA-образа TEI на целевом сервере."
+        ]
+      },
+      "reranker": {
+        "role": "reranker",
+        "model_id": "jinaai/jina-reranker-v2-base-multilingual",
+        "device": "cpu",
+        "engine": "tei",
+        "precision": "fp16",
+        "quantization": "fp16",
+        "weight_format": "safetensors",
+        "parameters": {
+          "max_concurrent_requests": 8,
+          "max_batch_requests": 8
+        },
+        "command": [
+          "text-embeddings-router",
+          "--model-id",
+          "jinaai/jina-reranker-v2-base-multilingual",
+          "--max-concurrent-requests",
+          "8",
+          "--max-batch-requests",
+          "8"
+        ],
+        "notes": [
+          "Проверить поддержку архитектуры и CPU/CUDA-образа TEI на целевом сервере."
+        ]
+      },
+      "memory": {
+        "units": "GiB (binary units)",
+        "factors": [
+          {
+            "name": "llm_weights",
+            "value_gb": 4.69387,
+            "formula": "parameters_b * 1e9 * bits / 8 / 2**30 * 1.12",
+            "inputs": {
+              "params_b": 9.0,
+              "bits": 4,
+              "overhead": 1.12
+            },
+            "source": "heuristic: +12% serialization/packing overhead",
+            "status": "estimated"
+          },
+          {
+            "name": "embedding_weights",
+            "value_gb": 0.20236,
+            "formula": "parameters_b * 1e9 * bits / 8 / 2**30 * 1.12",
+            "inputs": {
+              "params_b": 0.097,
+              "bits": 16,
+              "overhead": 1.12
+            },
+            "source": "heuristic: +12% serialization/packing overhead",
+            "status": "estimated"
+          },
+          {
+            "name": "reranker_weights",
+            "value_gb": 0.57995,
+            "formula": "parameters_b * 1e9 * bits / 8 / 2**30 * 1.12",
+            "inputs": {
+              "params_b": 0.278,
+              "bits": 16,
+              "overhead": 1.12
+            },
+            "source": "heuristic: +12% serialization/packing overhead",
+            "status": "estimated"
+          },
+          {
+            "name": "llm_kv_cache",
+            "value_gb": 1.89235,
+            "formula": "kv_gb_per_1k * context / 1000 * parallel * 1.1",
+            "inputs": {
+              "kv_gb_per_1k": 0.07,
+              "context": 8192,
+              "parallel": 3
+            },
+            "source": "candidate KV metadata +10%",
+            "status": "estimated"
+          },
+          {
+            "name": "runtime_gpu",
+            "value_gb": 0.0,
+            "formula": "0.9 per LLM + 0.35 per TEI on GPU",
+            "inputs": {
+              "placement": [
+                "cpu",
+                "cpu",
+                "cpu"
+              ]
+            },
+            "source": "runtime heuristic",
+            "status": "estimated"
+          },
+          {
+            "name": "runtime_cpu",
+            "value_gb": 1.2,
+            "formula": "0.6 per LLM + 0.3 per TEI on CPU",
+            "inputs": {
+              "placement": [
+                "cpu",
+                "cpu",
+                "cpu"
+              ]
+            },
+            "source": "runtime heuristic",
+            "status": "estimated"
+          },
+          {
+            "name": "embedding_batch",
+            "value_gb": 0.26,
+            "formula": "0.1 + batch_size * 0.01",
+            "inputs": {
+              "batch_size": 16
+            },
+            "source": "batch heuristic",
+            "status": "estimated"
+          },
+          {
+            "name": "reranker_batch",
+            "value_gb": 0.22,
+            "formula": "0.1 + batch_size * 0.015",
+            "inputs": {
+              "batch_size": 8
+            },
+            "source": "batch heuristic",
+            "status": "estimated"
+          },
+          {
+            "name": "vram_safety",
+            "value_gb": 2.88,
+            "formula": "max(1, 0.12 * largest_gpu_vram) + reserved_vram",
+            "inputs": {
+              "vram": 24.0,
+              "reserved_vram": 0.0
+            },
+            "source": "safety heuristic",
+            "status": "estimated"
+          },
+          {
+            "name": "ram_safety",
+            "value_gb": 10.4,
+            "formula": "max(2, 0.10 * RAM) + reserved_ram",
+            "inputs": {
+              "ram": 64.0,
+              "reserved_ram": 4.0
+            },
+            "source": "OS/reserve heuristic",
+            "status": "estimated"
+          }
+        ],
+        "required_vram_gb": 2.88,
+        "available_vram_gb": 24.0,
+        "required_ram_gb": 19.4485,
+        "available_ram_gb": 64.0,
+        "fit_by_estimate": true,
+        "requires_verification": true,
+        "assumptions": [
+          "GiB (not decimal GB); input *_gb assumed GiB",
+          "All 3 models loaded concurrently; no model replication",
+          "One physical GPU; no unverified summing of multiple GPUs",
+          "KV cache FP16; batch/runtime/safety are heuristics",
+          "Measurements and model-engine compatibility must be checked on hardware"
+        ]
+      },
+      "status": "estimated_fit",
+      "explanation": "Комплект Economic_Memory: Qwen/Qwen3.5-9B + coreai-community/Granite-Embedding-97M-Multilingual-R2-CoreAI + jinaai/jina-reranker-v2-base-multilingual. LLM engine=llama.cpp, quant=q4_k_m, размещение ('cpu', 'cpu', 'cpu'), контекст 8192, сессий 3. Оценка VRAM 2.88 GiB и RAM 19.4485 GiB; фактический запуск требует проверки.",
+      "warnings": [
+        "Не указан идентификатор отдельного квантованного чекпойнта; проверить путь к весам для q4_k_m",
+        "CPU размещение может существенно увеличить latency"
+      ],
+      "sources": [
+        "https://huggingface.co/Qwen/Qwen3.5-9B",
+        "https://huggingface.co/coreai-community/Granite-Embedding-97M-Multilingual-R2-CoreAI",
+        "https://huggingface.co/jinaai/jina-reranker-v2-base-multilingual",
+        "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md",
+        "https://huggingface.co/docs/text-embeddings-inference/en/cli_arguments"
+      ]
+    },
+    "rejected": [
+      {
+        "model_set_id": "Primary_Quality",
+        "reason": "Генератор vLLM не поддерживает данный способ квантования"
+      },
+      {
+        "model_set_id": "Primary_Quality",
+        "reason": "vLLM требует >95% одной GPU без памяти под остальные модели"
+      },
+      {
+        "model_set_id": "Primary_Quality",
+        "reason": "CPU-LLM доступен только для llama.cpp/Ollama"
+      },
+      {
+        "model_set_id": "Primary_Quality",
+        "reason": "Не помещается одновременно: VRAM 45.8332/24.0 GiB, RAM 10.4/64.0 GiB"
+      },
+      {
+        "model_set_id": "Primary_Quality",
+        "reason": "Не помещается одновременно: VRAM 40.0269/24.0 GiB, RAM 16.1563/64.0 GiB"
+      },
+      {
+        "model_set_id": "Primary_Quality",
+        "reason": "Не помещается одновременно: VRAM 28.5339/24.0 GiB, RAM 27.6493/64.0 GiB"
+      },
+      {
+        "model_set_id": "Primary_Quality",
+        "reason": "Не помещается одновременно: VRAM 59.9148/24.0 GiB, RAM 10.4/64.0 GiB"
+      },
+      {
+        "model_set_id": "Primary_Quality",
+        "reason": "Не помещается одновременно: VRAM 54.1085/24.0 GiB, RAM 16.1563/64.0 GiB"
+      },
+      {
+        "model_set_id": "Primary_Quality",
+        "reason": "Не помещается одновременно: VRAM 42.6155/24.0 GiB, RAM 27.6493/64.0 GiB"
+      },
+      {
+        "model_set_id": "Primary_Quality",
+        "reason": "Не помещается одновременно: VRAM 36.8092/24.0 GiB, RAM 33.4056/64.0 GiB"
+      },
+      {
+        "model_set_id": "Primary_Quality",
+        "reason": "Не помещается одновременно: VRAM 2.88/24.0 GiB, RAM 67.0348/64.0 GiB"
+      },
+      {
+        "model_set_id": "Primary_Quality",
+        "reason": "Не помещается одновременно: VRAM 88.078/24.0 GiB, RAM 10.4/64.0 GiB"
+      },
+      {
+        "model_set_id": "Primary_Quality",
+        "reason": "Не помещается одновременно: VRAM 82.2717/24.0 GiB, RAM 16.1563/64.0 GiB"
+      },
+      {
+        "model_set_id": "Primary_Quality",
+        "reason": "Не помещается одновременно: VRAM 70.7787/24.0 GiB, RAM 27.6493/64.0 GiB"
+      },
+      {
+        "model_set_id": "Primary_Quality",
+        "reason": "Не помещается одновременно: VRAM 64.9724/24.0 GiB, RAM 33.4056/64.0 GiB"
+      },
+      {
+        "model_set_id": "Primary_Quality",
+        "reason": "Не помещается одновременно: VRAM 2.88/24.0 GiB, RAM 95.198/64.0 GiB"
+      },
+      {
+        "model_set_id": "Economic_Memory",
+        "reason": "Генератор vLLM не поддерживает данный способ квантования"
+      },
+      {
+        "model_set_id": "Economic_Memory",
+        "reason": "Не помещается одновременно: VRAM 26.6823/24.0 GiB, RAM 10.4/64.0 GiB"
+      },
+      {
+        "model_set_id": "Economic_Memory",
+        "reason": "Не помещается одновременно: VRAM 25.5324/24.0 GiB, RAM 11.5/64.0 GiB"
+      },
+      {
+        "model_set_id": "Economic_Memory",
+        "reason": "Не помещается одновременно: VRAM 25.87/24.0 GiB, RAM 11.1624/64.0 GiB"
+      },
+      {
+        "model_set_id": "Economic_Memory",
+        "reason": "Не помещается одновременно: VRAM 24.72/24.0 GiB, RAM 12.2623/64.0 GiB"
+      },
+      {
+        "model_set_id": "Economic_Memory",
+        "reason": "CPU-LLM доступен только для llama.cpp/Ollama"
+      },
+      {
+        "model_set_id": "Economic_Memory",
+        "reason": "Не помещается одновременно: VRAM 26.4101/24.0 GiB, RAM 10.4/64.0 GiB"
+      },
+      {
+        "model_set_id": "Economic_Memory",
+        "reason": "Не помещается одновременно: VRAM 25.2602/24.0 GiB, RAM 11.5/64.0 GiB"
+      },
+      {
+        "model_set_id": "Economic_Memory",
+        "reason": "Не помещается одновременно: VRAM 25.5978/24.0 GiB, RAM 11.1624/64.0 GiB"
+      },
+      {
+        "model_set_id": "Economic_Memory",
+        "reason": "Не помещается одновременно: VRAM 24.4478/24.0 GiB, RAM 12.2623/64.0 GiB"
+      }
+    ],
+    "warnings": [
+      "CPU размещение может существенно увеличить latency"
+    ],
+    "sources": [
+      "https://huggingface.co/Qwen/Qwen3.5-9B",
+      "https://huggingface.co/coreai-community/Granite-Embedding-97M-Multilingual-R2-CoreAI",
+      "https://huggingface.co/jinaai/jina-reranker-v2-base-multilingual",
+      "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md",
+      "https://huggingface.co/docs/text-embeddings-inference/en/cli_arguments"
+    ],
+    "created_at": "2026-11-26T01:03:40.725608+00:00",
+    "verification_required": true,
+    "constraints": {
+      "hardware": {
+        "ram_gb": 64.0,
+        "cpu": "AMD Ryzen 9 9950X",
+        "os": "Linux",
+        "gpus": [
+          {
+            "name": "NVIDIA GeForce RTX 4090",
+            "vram_gb": 24.0,
+            "count": 1
+          }
+        ],
+        "reserved_ram_gb": 4.0,
+        "reserved_vram_gb": 0.0
+      },
+      "requirements": {
+        "language": "ru",
+        "domain": "technical",
+        "local_only": true,
+        "context_length": 8192,
+        "parallel_sessions": 3,
+        "min_context_length": 8192,
+        "min_parallel_sessions": 3,
+        "allow_reduce_context": false,
+        "allow_reduce_parallelism": false,
+        "allow_cpu_offload": true,
+        "priority": "memory",
+        "embedding_batch_size": 16,
+        "reranker_batch_size": 8,
+        "license_allowlist": []
+      }
+    }
+  },
+  "reflection": {
+    "reflection_id": "refl_67",
+    "project_id": "67",
+    "catalog_version": "2026.11.1",
+    "deduplication_hash": "523c7b70716ad6c1b5dc304bbe91624e751ce0b239eb85841ce06590bb43c224",
+    "similar_project_id": null,
+    "created_at": "2026-11-26T01:03:40.727722+00:00",
+    "category": {
+      "normalized_summary": "Локальный RU RAG-контур (technical) на NVIDIA GeForce RTX 4090 (24 ГБ VRAM, 64 ГБ RAM)",
+      "task_class": "rag_ru_technical",
+      "language_category": "ru",
+      "domain_category": "technical",
+      "hardware_category": "1xgpu_24gb_cpu_offload",
+      "priority_category": "memory"
+    },
+    "requirements": {
+      "raw_query": "Локальный русскоязычный RAG-ассистент по технической документации на RTX 4090. Данные нельзя передавать во внешние API. Ожидается 3 параллельные сессии, допускается перенос embedding и reranker на CPU.",
+      "language": "ru",
+      "domain": "technical",
+      "max_context_length": 8192,
+      "parallel_sessions": 3,
+      "privacy_required": true,
+      "priority": "memory"
+    },
+    "hardware": {
+      "gpu_model": "NVIDIA GeForce RTX 4090",
+      "gpu_count": 1,
+      "vram_gb": 24.0,
+      "ram_gb": 64.0,
+      "cpu_model": "AMD Ryzen 9 9950X",
+      "os_name": "Linux"
+    },
+    "primary_set_id": "Economic_Memory",
+    "alternative_set_id": "Economic_Memory",
+    "components": [
+      {
+        "role": "llm",
+        "model_id": "Qwen/Qwen3.5-9B",
+        "engine": "llama.cpp",
+        "weight_format": "gguf",
+        "quantization": "fp16",
+        "placement": "cpu",
+        "max_model_len": 8192,
+        "max_num_seqs": 3,
+        "keep_loaded": true,
+        "source_url": "https://huggingface.co/Qwen/Qwen3.5-9B"
+      },
+      {
+        "role": "embedding",
+        "model_id": "coreai-community/Granite-Embedding-97M-Multilingual-R2-CoreAI",
+        "engine": "tei",
+        "weight_format": "safetensors",
+        "quantization": "fp16",
+        "placement": "cpu",
+        "max_model_len": 8192,
+        "max_num_seqs": 3,
+        "keep_loaded": true,
+        "source_url": "https://huggingface.co/coreai-community/Granite-Embedding-97M-Multilingual-R2-CoreAI"
+      },
+      {
+        "role": "reranker",
+        "model_id": "jinaai/jina-reranker-v2-base-multilingual",
+        "engine": "tei",
+        "weight_format": "safetensors",
+        "quantization": "fp16",
+        "placement": "cpu",
+        "max_model_len": 8192,
+        "max_num_seqs": 3,
+        "keep_loaded": true,
+        "source_url": "https://huggingface.co/jinaai/jina-reranker-v2-base-multilingual"
+      }
+    ],
+    "memory_breakdown": {
+      "llm_weights": {
+        "value": 18.77546,
+        "source": "heuristic: +12% serialization/packing overhead",
+        "status": "estimated"
+      },
+      "llm_kv_cache": {
+        "value": 1.89235,
+        "source": "candidate KV metadata +10%",
+        "status": "estimated"
+      },
+      "embedding_resident_memory": {
+        "value": 0.20236,
+        "source": "heuristic: +12% serialization/packing overhead",
+        "status": "estimated"
+      },
+      "reranker_resident_memory": {
+        "value": 0.57995,
+        "source": "heuristic: +12% serialization/packing overhead",
+        "status": "estimated"
+      },
+      "runtime_overhead": {
+        "value": 1.2,
+        "source": "agent4_runtime_heuristic",
+        "status": "estimated"
+      },
+      "safety_reserve": {
+        "value": 13.28,
+        "source": "agent4_safety_heuristic",
+        "status": "estimated"
+      },
+      "total_vram_gb": 2.88,
+      "total_ram_gb": 33.5301
+    },
+    "decision_rationale": "Комплект Economic_Memory: Qwen/Qwen3.5-9B + coreai-community/Granite-Embedding-97M-Multilingual-R2-CoreAI + jinaai/jina-reranker-v2-base-multilingual. LLM engine=llama.cpp, quant=fp16, размещение ('cpu', 'cpu', 'cpu'), контекст 8192, сессий 3. Оценка VRAM 2.88 GiB и RAM 33.5301 GiB; фактический запуск требует проверки.",
+    "rejected_options": [
+      {
+        "candidate_id": "agent3_option_1",
+        "role": "model_set",
+        "reason": "Вариант 2 (Qwen3.5-27B + NV-Embed-v2 + bge-reranker-v2-gemma): уступает выбранным комплектам по соотношению качества и памяти (22.81 ГБ)."
+      },
+      {
+        "candidate_id": "agent3_option_2",
+        "role": "model_set",
+        "reason": "Вариант 3 (Qwen3.5-27B + Qwen3-Embedding-8B + bge-reranker-v2-m3): уступает выбранным комплектам по соотношению качества и памяти (34.69 ГБ)."
+      },
+      {
+        "candidate_id": "agent3_option_3",
+        "role": "model_set",
+        "reason": "Вариант 4 (Qwen3.5-27B + bge-m4-large + bge-reranker-v2-gemma): уступает выбранным комплектам по соотношению качества и памяти (23.24 ГБ)."
+      },
+      {
+        "candidate_id": "agent3_option_4",
+        "role": "model_set",
+        "reason": "Вариант 5 (Qwen3.5-27B + gte-Qwen2-7B-instruct + bge-reranker-v2-gemma): уступает выбранным комплектам по соотношению качества и памяти (36.57 ГБ)."
+      },
+      {
+        "candidate_id": "agent3_option_5",
+        "role": "model_set",
+        "reason": "Вариант 6 (Qwen3.5-27B + Qwen3-Embedding-8B + gte-multilingual-reranker-base): уступает выбранным комплектам по соотношению качества и памяти (34.16 ГБ)."
+      },
+      {
+        "candidate_id": "agent3_option_6",
+        "role": "model_set",
+        "reason": "Вариант 7 (Qwen3.5-27B + Qwen3-Embedding-8B + bge-reranker-large): уступает выбранным комплектам по соотношению качества и памяти (34.67 ГБ)."
+      },
+      {
+        "candidate_id": "agent3_option_7",
+        "role": "model_set",
+        "reason": "Вариант 8 (Qwen3.5-27B + NV-Embed-v2 + bge-reranker-v2-m3): уступает выбранным комплектам по соотношению качества и памяти (18.93 ГБ)."
+      },
+      {
+        "candidate_id": "agent3_option_8",
+        "role": "model_set",
+        "reason": "Вариант 9 (Qwen3.5-27B + Qwen3-Embedding-8B + jina-reranker-v2-base-multilingual): уступает выбранным комплектам по соотношению качества и памяти (34.11 ГБ)."
+      },
+      {
+        "candidate_id": "agent3_option_9",
+        "role": "model_set",
+        "reason": "Вариант 10 (Qwen3.5-27B + bge-multilingual-gemma2 + bge-reranker-v2-gemma): уступает выбранным комплектам по соотношению качества и памяти (41.05 ГБ)."
+      },
+      {
+        "candidate_id": "agent3_option_10",
+        "role": "model_set",
+        "reason": "Вариант 12 (Qwen3.5-9B + NV-Embed-v2 + jina-reranker-v2-base-multilingual): уступает выбранным комплектам по соотношению качества и памяти (6.65 ГБ)."
+      },
+      {
+        "candidate_id": "Primary_Quality",
+        "role": "model_set",
+        "reason": "Генератор vLLM не поддерживает данный способ квантования"
+      },
+      {
+        "candidate_id": "Primary_Quality",
+        "role": "model_set",
+        "reason": "vLLM требует >95% одной GPU без памяти под остальные модели"
+      },
+      {
+        "candidate_id": "Primary_Quality",
+        "role": "model_set",
+        "reason": "CPU-LLM доступен только для llama.cpp/Ollama"
+      },
+      {
+        "candidate_id": "Primary_Quality",
+        "role": "model_set",
+        "reason": "Не помещается одновременно: VRAM 45.8332/24.0 GiB, RAM 10.4/64.0 GiB"
+      },
+      {
+        "candidate_id": "Primary_Quality",
+        "role": "model_set",
+        "reason": "Не помещается одновременно: VRAM 40.0269/24.0 GiB, RAM 16.1563/64.0 GiB"
+      },
+      {
+        "candidate_id": "Primary_Quality",
+        "role": "model_set",
+        "reason": "Не помещается одновременно: VRAM 28.5339/24.0 GiB, RAM 27.6493/64.0 GiB"
+      },
+      {
+        "candidate_id": "Primary_Quality",
+        "role": "model_set",
+        "reason": "Не помещается одновременно: VRAM 59.9148/24.0 GiB, RAM 10.4/64.0 GiB"
+      },
+      {
+        "candidate_id": "Primary_Quality",
+        "role": "model_set",
+        "reason": "Не помещается одновременно: VRAM 54.1085/24.0 GiB, RAM 16.1563/64.0 GiB"
+      },
+      {
+        "candidate_id": "Primary_Quality",
+        "role": "model_set",
+        "reason": "Не помещается одновременно: VRAM 42.6155/24.0 GiB, RAM 27.6493/64.0 GiB"
+      },
+      {
+        "candidate_id": "Primary_Quality",
+        "role": "model_set",
+        "reason": "Не помещается одновременно: VRAM 36.8092/24.0 GiB, RAM 33.4056/64.0 GiB"
+      },
+      {
+        "candidate_id": "Primary_Quality",
+        "role": "model_set",
+        "reason": "Не помещается одновременно: VRAM 2.88/24.0 GiB, RAM 67.0348/64.0 GiB"
+      },
+      {
+        "candidate_id": "Primary_Quality",
+        "role": "model_set",
+        "reason": "Не помещается одновременно: VRAM 88.078/24.0 GiB, RAM 10.4/64.0 GiB"
+      },
+      {
+        "candidate_id": "Primary_Quality",
+        "role": "model_set",
+        "reason": "Не помещается одновременно: VRAM 82.2717/24.0 GiB, RAM 16.1563/64.0 GiB"
+      },
+      {
+        "candidate_id": "Primary_Quality",
+        "role": "model_set",
+        "reason": "Не помещается одновременно: VRAM 70.7787/24.0 GiB, RAM 27.6493/64.0 GiB"
+      },
+      {
+        "candidate_id": "Primary_Quality",
+        "role": "model_set",
+        "reason": "Не помещается одновременно: VRAM 64.9724/24.0 GiB, RAM 33.4056/64.0 GiB"
+      },
+      {
+        "candidate_id": "Primary_Quality",
+        "role": "model_set",
+        "reason": "Не помещается одновременно: VRAM 2.88/24.0 GiB, RAM 95.198/64.0 GiB"
+      },
+      {
+        "candidate_id": "Economic_Memory",
+        "role": "model_set",
+        "reason": "Генератор vLLM не поддерживает данный способ квантования"
+      },
+      {
+        "candidate_id": "Economic_Memory",
+        "role": "model_set",
+        "reason": "Не помещается одновременно: VRAM 26.6823/24.0 GiB, RAM 10.4/64.0 GiB"
+      },
+      {
+        "candidate_id": "Economic_Memory",
+        "role": "model_set",
+        "reason": "Не помещается одновременно: VRAM 25.5324/24.0 GiB, RAM 11.5/64.0 GiB"
+      },
+      {
+        "candidate_id": "Economic_Memory",
+        "role": "model_set",
+        "reason": "Не помещается одновременно: VRAM 25.87/24.0 GiB, RAM 11.1624/64.0 GiB"
+      },
+      {
+        "candidate_id": "Economic_Memory",
+        "role": "model_set",
+        "reason": "Не помещается одновременно: VRAM 24.72/24.0 GiB, RAM 12.2623/64.0 GiB"
+      },
+      {
+        "candidate_id": "Economic_Memory",
+        "role": "model_set",
+        "reason": "CPU-LLM доступен только для llama.cpp/Ollama"
+      },
+      {
+        "candidate_id": "Economic_Memory",
+        "role": "model_set",
+        "reason": "Не помещается одновременно: VRAM 26.4101/24.0 GiB, RAM 10.4/64.0 GiB"
+      },
+      {
+        "candidate_id": "Economic_Memory",
+        "role": "model_set",
+        "reason": "Не помещается одновременно: VRAM 25.2602/24.0 GiB, RAM 11.5/64.0 GiB"
+      },
+      {
+        "candidate_id": "Economic_Memory",
+        "role": "model_set",
+        "reason": "Не помещается одновременно: VRAM 25.5978/24.0 GiB, RAM 11.1624/64.0 GiB"
+      },
+      {
+        "candidate_id": "Economic_Memory",
+        "role": "model_set",
+        "reason": "Не помещается одновременно: VRAM 24.4478/24.0 GiB, RAM 12.2623/64.0 GiB"
+      }
+    ],
+    "uncertainties": [
+      {
+        "statement_id": "llm_weights",
+        "parameter_name": "Память весов LLM",
+        "description": "Память весов LLM: аналитическая оценка (18.77546 ГБ) записана как гипотеза.",
+        "source": "heuristic: +12% serialization/packing overhead",
+        "provenance_status": "estimated",
+        "epistemic_status": "hypothesis"
+      },
+      {
+        "statement_id": "llm_kv_cache",
+        "parameter_name": "Память KV cache LLM",
+        "description": "Память KV cache LLM: аналитическая оценка (1.89235 ГБ) записана как гипотеза.",
+        "source": "candidate KV metadata +10%",
+        "provenance_status": "estimated",
+        "epistemic_status": "hypothesis"
+      },
+      {
+        "statement_id": "embedding_mem",
+        "parameter_name": "Память embedding-модели",
+        "description": "Память embedding-модели: аналитическая оценка (0.20236 ГБ) записана как гипотеза.",
+        "source": "heuristic: +12% serialization/packing overhead",
+        "provenance_status": "estimated",
+        "epistemic_status": "hypothesis"
+      },
+      {
+        "statement_id": "reranker_mem",
+        "parameter_name": "Память reranker-модели",
+        "description": "Память reranker-модели: аналитическая оценка (0.57995 ГБ) записана как гипотеза.",
+        "source": "heuristic: +12% serialization/packing overhead",
+        "provenance_status": "estimated",
+        "epistemic_status": "hypothesis"
+      },
+      {
+        "statement_id": "runtime_overhead",
+        "parameter_name": "Служебная память движка инференса",
+        "description": "Служебная память движка инференса: аналитическая оценка (1.2 ГБ) записана как гипотеза.",
+        "source": "agent4_runtime_heuristic",
+        "provenance_status": "estimated",
+        "epistemic_status": "hypothesis"
+      },
+      {
+        "statement_id": "safety_reserve",
+        "parameter_name": "Запас устойчивости по памяти",
+        "description": "Запас устойчивости по памяти: аналитическая оценка (13.28 ГБ) записана как гипотеза.",
+        "source": "agent4_safety_heuristic",
+        "provenance_status": "estimated",
+        "epistemic_status": "hypothesis"
+      },
+      {
+        "statement_id": "warning_0",
+        "parameter_name": "Предупреждение верификации",
+        "description": "Модель jina-embeddings-v5-omni-small имеет неизвестное количество параметров. Расчет VRAM может быть некорректным.",
+        "source": "pipeline_validator",
+        "provenance_status": "estimated",
+        "epistemic_status": "hypothesis"
+      },
+      {
+        "statement_id": "warning_1",
+        "parameter_name": "Предупреждение верификации",
+        "description": "Модель bge-reranker-v2-m3 имеет неизвестное количество параметров. Расчет VRAM может быть некорректным.",
+        "source": "pipeline_validator",
+        "provenance_status": "estimated",
+        "epistemic_status": "hypothesis"
+      },
+      {
+        "statement_id": "warning_2",
+        "parameter_name": "Предупреждение верификации",
+        "description": "Модель bge-reranker-v2.5-gemma2-lightweight имеет неизвестное количество параметров. Расчет VRAM может быть некорректным.",
+        "source": "pipeline_validator",
+        "provenance_status": "estimated",
+        "epistemic_status": "hypothesis"
+      },
+      {
+        "statement_id": "warning_3",
+        "parameter_name": "Предупреждение верификации",
+        "description": "Модель multilingual-reranker-small имеет неизвестное количество параметров. Расчет VRAM может быть некорректным.",
+        "source": "pipeline_validator",
+        "provenance_status": "estimated",
+        "epistemic_status": "hypothesis"
+      },
+      {
+        "statement_id": "warning_4",
+        "parameter_name": "Предупреждение верификации",
+        "description": "Модель bge-reranker-v2-minicpm-layerwise имеет неизвестное количество параметров. Расчет VRAM может быть некорректным.",
+        "source": "pipeline_validator",
+        "provenance_status": "estimated",
+        "epistemic_status": "hypothesis"
+      },
+      {
+        "statement_id": "warning_5",
+        "parameter_name": "Предупреждение верификации",
+        "description": "CPU размещение может существенно увеличить latency",
+        "source": "pipeline_validator",
+        "provenance_status": "estimated",
+        "epistemic_status": "hypothesis"
+      }
+    ],
+    "warnings": [
+      "Модель jina-embeddings-v5-omni-small имеет неизвестное количество параметров. Расчет VRAM может быть некорректным.",
+      "Модель bge-reranker-v2-m3 имеет неизвестное количество параметров. Расчет VRAM может быть некорректным.",
+      "Модель bge-reranker-v2.5-gemma2-lightweight имеет неизвестное количество параметров. Расчет VRAM может быть некорректным.",
+      "Модель multilingual-reranker-small имеет неизвестное количество параметров. Расчет VRAM может быть некорректным.",
+      "Модель bge-reranker-v2-minicpm-layerwise имеет неизвестное количество параметров. Расчет VRAM может быть некорректным.",
+      "CPU размещение может существенно увеличить latency"
+    ],
+    "sources": [
+      "https://huggingface.co/Qwen/Qwen3.5-9B",
+      "https://huggingface.co/coreai-community/Granite-Embedding-97M-Multilingual-R2-CoreAI",
+      "https://huggingface.co/jinaai/jina-reranker-v2-base-multilingual"
+    ],
+    "overall_epistemic_status": "hypothesis"
+  },
+  "scs_code": "design_case_67 <- concept_ai_assistant_design_case;\n  => nrel_main_idtf: [Локальный RU RAG-контур (technical) на NVIDIA GeForce RTX 4090 (24 ГБ VRAM, 64 ГБ RAM)] (* <- lang_ru;; *);\n  => nrel_project_id: [67];\n  => nrel_catalog_version: [2026.11.1];\n  => nrel_deduplication_hash: [523c7b70716ad6c1b5dc304bbe91624e751ce0b239eb85841ce06590bb43c224];;\ntask_class_rag_ru_technical <- concept_task_class;;\nrequirement_profile_67 <- concept_requirement_profile;\n  => nrel_language: [ru];\n  => nrel_domain: [technical];\n  => nrel_max_context_length: [8192];;\nhardware_profile_1x_nvidia_geforce_rtx_4090_24gb_vram_64gb_ram_linux <- concept_hardware_profile;\n  => nrel_gpu_model: [NVIDIA GeForce RTX 4090];\n  => nrel_vram_gb: [24.0];\n  => nrel_ram_gb: [64.0];;\nexperience_category_ru_technical_1xgpu_24gb_cpu_offload <- concept_experience_category;;\ndesign_case_67 => nrel_has_task: task_class_rag_ru_technical;;\ndesign_case_67 => nrel_has_requirement_profile: requirement_profile_67;;\ndesign_case_67 => nrel_executed_for_hardware: hardware_profile_1x_nvidia_geforce_rtx_4090_24gb_vram_64gb_ram_linux;;\ndesign_case_67 => nrel_belongs_to_category: experience_category_ru_technical_1xgpu_24gb_cpu_offload;;\nmodel_set_economic_memory <- concept_model_set;;\naccepted_decision_67 <- concept_accepted_decision;\n  => nrel_model_set: model_set_economic_memory;\n  => nrel_epistemic_status: status_hypothesis;;\ndecision_rationale_67 <- concept_decision_rationale;\n  => nrel_text: [Комплект Economic_Memory: Qwen/Qwen3.5-9B + coreai-community/Granite-Embedding-97M-Multilingual-R2-CoreAI + jinaai/jina-reranker-v2-base-multilingual. LLM engine=llama.cpp, quant=fp16, размещение ('cpu', 'cpu', 'cpu'), контекст 8192, сессий 3. Оценка VRAM 2.88 GiB и RAM 33.5301 GiB; фактический запуск требует проверки.];;\ndesign_case_67 => nrel_accepted_decision: accepted_decision_67;;\naccepted_decision_67 => nrel_has_rationale: decision_rationale_67;;\nmodel_qwen_qwen3_5_9b <- concept_neural_network_model;;\nrole_llm <- concept_model_role;;\nengine_llama_cpp <- concept_inference_engine;;\ninference_config_67_llm <- concept_inference_configuration;\n  => nrel_weight_format: [gguf];\n  => nrel_quantization: [fp16];\n  => nrel_placement: [cpu];\n  => nrel_max_model_len: [8192];\n  => nrel_max_num_seqs: [3];;\naccepted_decision_67 => nrel_includes_model: model_qwen_qwen3_5_9b;;\nmodel_qwen_qwen3_5_9b => nrel_performs_role: role_llm;;\nmodel_qwen_qwen3_5_9b => nrel_runs_on_engine: engine_llama_cpp;;\naccepted_decision_67 => nrel_uses_inference_parameter: inference_config_67_llm;;\nmodel_coreai_community_granite_embedding_97m_multilingual_r2_coreai <- concept_neural_network_model;;\nrole_embedding <- concept_model_role;;\nengine_tei <- concept_inference_engine;;\ninference_config_67_embedding <- concept_inference_configuration;\n  => nrel_weight_format: [safetensors];\n  => nrel_quantization: [fp16];\n  => nrel_placement: [cpu];\n  => nrel_max_model_len: [8192];\n  => nrel_max_num_seqs: [3];;\naccepted_decision_67 => nrel_includes_model: model_coreai_community_granite_embedding_97m_multilingual_r2_coreai;;\nmodel_coreai_community_granite_embedding_97m_multilingual_r2_coreai => nrel_performs_role: role_embedding;;\nmodel_coreai_community_granite_embedding_97m_multilingual_r2_coreai => nrel_runs_on_engine: engine_tei;;\naccepted_decision_67 => nrel_uses_inference_parameter: inference_config_67_embedding;;\nmodel_jinaai_jina_reranker_v2_base_multilingual <- concept_neural_network_model;;\nrole_reranker <- concept_model_role;;\nengine_tei <- concept_inference_engine;;\ninference_config_67_reranker <- concept_inference_configuration;\n  => nrel_weight_format: [safetensors];\n  => nrel_quantization: [fp16];\n  => nrel_placement: [cpu];\n  => nrel_max_model_len: [8192];\n  => nrel_max_num_seqs: [3];;\naccepted_decision_67 => nrel_includes_model: model_jinaai_jina_reranker_v2_base_multilingual;;\nmodel_jinaai_jina_reranker_v2_base_multilingual => nrel_performs_role: role_reranker;;\nmodel_jinaai_jina_reranker_v2_base_multilingual => nrel_runs_on_engine: engine_tei;;\naccepted_decision_67 => nrel_uses_inference_parameter: inference_config_67_reranker;;\nopen_source_67_0 <- concept_open_source_reference;\n  => nrel_source_url: [https://huggingface.co/Qwen/Qwen3.5-9B];;\naccepted_decision_67 => nrel_based_on_source: open_source_67_0;;\nopen_source_67_1 <- concept_open_source_reference;\n  => nrel_source_url: [https://huggingface.co/coreai-community/Granite-Embedding-97M-Multilingual-R2-CoreAI];;\naccepted_decision_67 => nrel_based_on_source: open_source_67_1;;\nopen_source_67_2 <- concept_open_source_reference;\n  => nrel_source_url: [https://huggingface.co/jinaai/jina-reranker-v2-base-multilingual];;\naccepted_decision_67 => nrel_based_on_source: open_source_67_2;;\nrejected_variant_67_0_agent3_option_1 <- concept_rejected_variant;\n  => nrel_candidate_id: [agent3_option_1];\n  => nrel_rejection_reason: [Вариант 2 (Qwen3.5-27B + NV-Embed-v2 + bge-reranker-v2-gemma): уступает выбранным комплектам по соотношению качества и памяти (22.81 ГБ).];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_0_agent3_option_1;;\nrejected_variant_67_1_agent3_option_2 <- concept_rejected_variant;\n  => nrel_candidate_id: [agent3_option_2];\n  => nrel_rejection_reason: [Вариант 3 (Qwen3.5-27B + Qwen3-Embedding-8B + bge-reranker-v2-m3): уступает выбранным комплектам по соотношению качества и памяти (34.69 ГБ).];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_1_agent3_option_2;;\nrejected_variant_67_2_agent3_option_3 <- concept_rejected_variant;\n  => nrel_candidate_id: [agent3_option_3];\n  => nrel_rejection_reason: [Вариант 4 (Qwen3.5-27B + bge-m4-large + bge-reranker-v2-gemma): уступает выбранным комплектам по соотношению качества и памяти (23.24 ГБ).];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_2_agent3_option_3;;\nrejected_variant_67_3_agent3_option_4 <- concept_rejected_variant;\n  => nrel_candidate_id: [agent3_option_4];\n  => nrel_rejection_reason: [Вариант 5 (Qwen3.5-27B + gte-Qwen2-7B-instruct + bge-reranker-v2-gemma): уступает выбранным комплектам по соотношению качества и памяти (36.57 ГБ).];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_3_agent3_option_4;;\nrejected_variant_67_4_agent3_option_5 <- concept_rejected_variant;\n  => nrel_candidate_id: [agent3_option_5];\n  => nrel_rejection_reason: [Вариант 6 (Qwen3.5-27B + Qwen3-Embedding-8B + gte-multilingual-reranker-base): уступает выбранным комплектам по соотношению качества и памяти (34.16 ГБ).];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_4_agent3_option_5;;\nrejected_variant_67_5_agent3_option_6 <- concept_rejected_variant;\n  => nrel_candidate_id: [agent3_option_6];\n  => nrel_rejection_reason: [Вариант 7 (Qwen3.5-27B + Qwen3-Embedding-8B + bge-reranker-large): уступает выбранным комплектам по соотношению качества и памяти (34.67 ГБ).];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_5_agent3_option_6;;\nrejected_variant_67_6_agent3_option_7 <- concept_rejected_variant;\n  => nrel_candidate_id: [agent3_option_7];\n  => nrel_rejection_reason: [Вариант 8 (Qwen3.5-27B + NV-Embed-v2 + bge-reranker-v2-m3): уступает выбранным комплектам по соотношению качества и памяти (18.93 ГБ).];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_6_agent3_option_7;;\nrejected_variant_67_7_agent3_option_8 <- concept_rejected_variant;\n  => nrel_candidate_id: [agent3_option_8];\n  => nrel_rejection_reason: [Вариант 9 (Qwen3.5-27B + Qwen3-Embedding-8B + jina-reranker-v2-base-multilingual): уступает выбранным комплектам по соотношению качества и памяти (34.11 ГБ).];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_7_agent3_option_8;;\nrejected_variant_67_8_agent3_option_9 <- concept_rejected_variant;\n  => nrel_candidate_id: [agent3_option_9];\n  => nrel_rejection_reason: [Вариант 10 (Qwen3.5-27B + bge-multilingual-gemma2 + bge-reranker-v2-gemma): уступает выбранным комплектам по соотношению качества и памяти (41.05 ГБ).];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_8_agent3_option_9;;\nrejected_variant_67_9_agent3_option_10 <- concept_rejected_variant;\n  => nrel_candidate_id: [agent3_option_10];\n  => nrel_rejection_reason: [Вариант 12 (Qwen3.5-9B + NV-Embed-v2 + jina-reranker-v2-base-multilingual): уступает выбранным комплектам по соотношению качества и памяти (6.65 ГБ).];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_9_agent3_option_10;;\nrejected_variant_67_10_primary_quality <- concept_rejected_variant;\n  => nrel_candidate_id: [Primary_Quality];\n  => nrel_rejection_reason: [Генератор vLLM не поддерживает данный способ квантования];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_10_primary_quality;;\nrejected_variant_67_11_primary_quality <- concept_rejected_variant;\n  => nrel_candidate_id: [Primary_Quality];\n  => nrel_rejection_reason: [vLLM требует >95% одной GPU без памяти под остальные модели];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_11_primary_quality;;\nrejected_variant_67_12_primary_quality <- concept_rejected_variant;\n  => nrel_candidate_id: [Primary_Quality];\n  => nrel_rejection_reason: [CPU-LLM доступен только для llama.cpp/Ollama];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_12_primary_quality;;\nrejected_variant_67_13_primary_quality <- concept_rejected_variant;\n  => nrel_candidate_id: [Primary_Quality];\n  => nrel_rejection_reason: [Не помещается одновременно: VRAM 45.8332/24.0 GiB, RAM 10.4/64.0 GiB];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_13_primary_quality;;\nrejected_variant_67_14_primary_quality <- concept_rejected_variant;\n  => nrel_candidate_id: [Primary_Quality];\n  => nrel_rejection_reason: [Не помещается одновременно: VRAM 40.0269/24.0 GiB, RAM 16.1563/64.0 GiB];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_14_primary_quality;;\nrejected_variant_67_15_primary_quality <- concept_rejected_variant;\n  => nrel_candidate_id: [Primary_Quality];\n  => nrel_rejection_reason: [Не помещается одновременно: VRAM 28.5339/24.0 GiB, RAM 27.6493/64.0 GiB];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_15_primary_quality;;\nrejected_variant_67_16_primary_quality <- concept_rejected_variant;\n  => nrel_candidate_id: [Primary_Quality];\n  => nrel_rejection_reason: [Не помещается одновременно: VRAM 59.9148/24.0 GiB, RAM 10.4/64.0 GiB];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_16_primary_quality;;\nrejected_variant_67_17_primary_quality <- concept_rejected_variant;\n  => nrel_candidate_id: [Primary_Quality];\n  => nrel_rejection_reason: [Не помещается одновременно: VRAM 54.1085/24.0 GiB, RAM 16.1563/64.0 GiB];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_17_primary_quality;;\nrejected_variant_67_18_primary_quality <- concept_rejected_variant;\n  => nrel_candidate_id: [Primary_Quality];\n  => nrel_rejection_reason: [Не помещается одновременно: VRAM 42.6155/24.0 GiB, RAM 27.6493/64.0 GiB];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_18_primary_quality;;\nrejected_variant_67_19_primary_quality <- concept_rejected_variant;\n  => nrel_candidate_id: [Primary_Quality];\n  => nrel_rejection_reason: [Не помещается одновременно: VRAM 36.8092/24.0 GiB, RAM 33.4056/64.0 GiB];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_19_primary_quality;;\nrejected_variant_67_20_primary_quality <- concept_rejected_variant;\n  => nrel_candidate_id: [Primary_Quality];\n  => nrel_rejection_reason: [Не помещается одновременно: VRAM 2.88/24.0 GiB, RAM 67.0348/64.0 GiB];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_20_primary_quality;;\nrejected_variant_67_21_primary_quality <- concept_rejected_variant;\n  => nrel_candidate_id: [Primary_Quality];\n  => nrel_rejection_reason: [Не помещается одновременно: VRAM 88.078/24.0 GiB, RAM 10.4/64.0 GiB];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_21_primary_quality;;\nrejected_variant_67_22_primary_quality <- concept_rejected_variant;\n  => nrel_candidate_id: [Primary_Quality];\n  => nrel_rejection_reason: [Не помещается одновременно: VRAM 82.2717/24.0 GiB, RAM 16.1563/64.0 GiB];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_22_primary_quality;;\nrejected_variant_67_23_primary_quality <- concept_rejected_variant;\n  => nrel_candidate_id: [Primary_Quality];\n  => nrel_rejection_reason: [Не помещается одновременно: VRAM 70.7787/24.0 GiB, RAM 27.6493/64.0 GiB];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_23_primary_quality;;\nrejected_variant_67_24_primary_quality <- concept_rejected_variant;\n  => nrel_candidate_id: [Primary_Quality];\n  => nrel_rejection_reason: [Не помещается одновременно: VRAM 64.9724/24.0 GiB, RAM 33.4056/64.0 GiB];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_24_primary_quality;;\nrejected_variant_67_25_primary_quality <- concept_rejected_variant;\n  => nrel_candidate_id: [Primary_Quality];\n  => nrel_rejection_reason: [Не помещается одновременно: VRAM 2.88/24.0 GiB, RAM 95.198/64.0 GiB];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_25_primary_quality;;\nrejected_variant_67_26_economic_memory <- concept_rejected_variant;\n  => nrel_candidate_id: [Economic_Memory];\n  => nrel_rejection_reason: [Генератор vLLM не поддерживает данный способ квантования];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_26_economic_memory;;\nrejected_variant_67_27_economic_memory <- concept_rejected_variant;\n  => nrel_candidate_id: [Economic_Memory];\n  => nrel_rejection_reason: [Не помещается одновременно: VRAM 26.6823/24.0 GiB, RAM 10.4/64.0 GiB];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_27_economic_memory;;\nrejected_variant_67_28_economic_memory <- concept_rejected_variant;\n  => nrel_candidate_id: [Economic_Memory];\n  => nrel_rejection_reason: [Не помещается одновременно: VRAM 25.5324/24.0 GiB, RAM 11.5/64.0 GiB];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_28_economic_memory;;\nrejected_variant_67_29_economic_memory <- concept_rejected_variant;\n  => nrel_candidate_id: [Economic_Memory];\n  => nrel_rejection_reason: [Не помещается одновременно: VRAM 25.87/24.0 GiB, RAM 11.1624/64.0 GiB];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_29_economic_memory;;\nrejected_variant_67_30_economic_memory <- concept_rejected_variant;\n  => nrel_candidate_id: [Economic_Memory];\n  => nrel_rejection_reason: [Не помещается одновременно: VRAM 24.72/24.0 GiB, RAM 12.2623/64.0 GiB];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_30_economic_memory;;\nrejected_variant_67_31_economic_memory <- concept_rejected_variant;\n  => nrel_candidate_id: [Economic_Memory];\n  => nrel_rejection_reason: [CPU-LLM доступен только для llama.cpp/Ollama];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_31_economic_memory;;\nrejected_variant_67_32_economic_memory <- concept_rejected_variant;\n  => nrel_candidate_id: [Economic_Memory];\n  => nrel_rejection_reason: [Не помещается одновременно: VRAM 26.4101/24.0 GiB, RAM 10.4/64.0 GiB];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_32_economic_memory;;\nrejected_variant_67_33_economic_memory <- concept_rejected_variant;\n  => nrel_candidate_id: [Economic_Memory];\n  => nrel_rejection_reason: [Не помещается одновременно: VRAM 25.2602/24.0 GiB, RAM 11.5/64.0 GiB];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_33_economic_memory;;\nrejected_variant_67_34_economic_memory <- concept_rejected_variant;\n  => nrel_candidate_id: [Economic_Memory];\n  => nrel_rejection_reason: [Не помещается одновременно: VRAM 25.5978/24.0 GiB, RAM 11.1624/64.0 GiB];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_34_economic_memory;;\nrejected_variant_67_35_economic_memory <- concept_rejected_variant;\n  => nrel_candidate_id: [Economic_Memory];\n  => nrel_rejection_reason: [Не помещается одновременно: VRAM 24.4478/24.0 GiB, RAM 12.2623/64.0 GiB];;\ndesign_case_67 => nrel_has_rejected_variant: rejected_variant_67_35_economic_memory;;\nstatement_67_llm_weights <- concept_uncertainty;\n  => nrel_epistemic_status: status_hypothesis;\n  => nrel_provenance_status: provenance_estimated;\n  => nrel_description: [Память весов LLM: аналитическая оценка (18.77546 ГБ) записана как гипотеза.];;\ndesign_case_67 => nrel_has_statement: statement_67_llm_weights;;\nstatement_67_llm_kv_cache <- concept_uncertainty;\n  => nrel_epistemic_status: status_hypothesis;\n  => nrel_provenance_status: provenance_estimated;\n  => nrel_description: [Память KV cache LLM: аналитическая оценка (1.89235 ГБ) записана как гипотеза.];;\ndesign_case_67 => nrel_has_statement: statement_67_llm_kv_cache;;\nstatement_67_embedding_mem <- concept_uncertainty;\n  => nrel_epistemic_status: status_hypothesis;\n  => nrel_provenance_status: provenance_estimated;\n  => nrel_description: [Память embedding-модели: аналитическая оценка (0.20236 ГБ) записана как гипотеза.];;\ndesign_case_67 => nrel_has_statement: statement_67_embedding_mem;;\nstatement_67_reranker_mem <- concept_uncertainty;\n  => nrel_epistemic_status: status_hypothesis;\n  => nrel_provenance_status: provenance_estimated;\n  => nrel_description: [Память reranker-модели: аналитическая оценка (0.57995 ГБ) записана как гипотеза.];;\ndesign_case_67 => nrel_has_statement: statement_67_reranker_mem;;\nstatement_67_runtime_overhead <- concept_uncertainty;\n  => nrel_epistemic_status: status_hypothesis;\n  => nrel_provenance_status: provenance_estimated;\n  => nrel_description: [Служебная память движка инференса: аналитическая оценка (1.2 ГБ) записана как гипотеза.];;\ndesign_case_67 => nrel_has_statement: statement_67_runtime_overhead;;\nstatement_67_safety_reserve <- concept_uncertainty;\n  => nrel_epistemic_status: status_hypothesis;\n  => nrel_provenance_status: provenance_estimated;\n  => nrel_description: [Запас устойчивости по памяти: аналитическая оценка (13.28 ГБ) записана как гипотеза.];;\ndesign_case_67 => nrel_has_statement: statement_67_safety_reserve;;\nstatement_67_warning_0 <- concept_uncertainty;\n  => nrel_epistemic_status: status_hypothesis;\n  => nrel_provenance_status: provenance_estimated;\n  => nrel_description: [Модель jina-embeddings-v5-omni-small имеет неизвестное количество параметров. Расчет VRAM может быть некорректным.];;\ndesign_case_67 => nrel_has_statement: statement_67_warning_0;;\nstatement_67_warning_1 <- concept_uncertainty;\n  => nrel_epistemic_status: status_hypothesis;\n  => nrel_provenance_status: provenance_estimated;\n  => nrel_description: [Модель bge-reranker-v2-m3 имеет неизвестное количество параметров. Расчет VRAM может быть некорректным.];;\ndesign_case_67 => nrel_has_statement: statement_67_warning_1;;\nstatement_67_warning_2 <- concept_uncertainty;\n  => nrel_epistemic_status: status_hypothesis;\n  => nrel_provenance_status: provenance_estimated;\n  => nrel_description: [Модель bge-reranker-v2.5-gemma2-lightweight имеет неизвестное количество параметров. Расчет VRAM может быть некорректным.];;\ndesign_case_67 => nrel_has_statement: statement_67_warning_2;;\nstatement_67_warning_3 <- concept_uncertainty;\n  => nrel_epistemic_status: status_hypothesis;\n  => nrel_provenance_status: provenance_estimated;\n  => nrel_description: [Модель multilingual-reranker-small имеет неизвестное количество параметров. Расчет VRAM может быть некорректным.];;\ndesign_case_67 => nrel_has_statement: statement_67_warning_3;;\nstatement_67_warning_4 <- concept_uncertainty;\n  => nrel_epistemic_status: status_hypothesis;\n  => nrel_provenance_status: provenance_estimated;\n  => nrel_description: [Модель bge-reranker-v2-minicpm-layerwise имеет неизвестное количество параметров. Расчет VRAM может быть некорректным.];;\ndesign_case_67 => nrel_has_statement: statement_67_warning_4;;\nstatement_67_warning_5 <- concept_uncertainty;\n  => nrel_epistemic_status: status_hypothesis;\n  => nrel_provenance_status: provenance_estimated;\n  => nrel_description: [CPU размещение может существенно увеличить latency];;\ndesign_case_67 => nrel_has_statement: statement_67_warning_5;;",
+  "warnings": [
+    "Модель jina-embeddings-v5-omni-small имеет неизвестное количество параметров. Расчет VRAM может быть некорректным.",
+    "Модель bge-reranker-v2-m3 имеет неизвестное количество параметров. Расчет VRAM может быть некорректным.",
+    "Модель bge-reranker-v2.5-gemma2-lightweight имеет неизвестное количество параметров. Расчет VRAM может быть некорректным.",
+    "Модель multilingual-reranker-small имеет неизвестное количество параметров. Расчет VRAM может быть некорректным.",
+    "Модель bge-reranker-v2-minicpm-layerwise имеет неизвестное количество параметров. Расчет VRAM может быть некорректным."
+  ],
+  "trace": [
+    {
+      "agent": "RequirementsAnalyst",
+      "from_node": "",
+      "to_node": "",
+      "step": "analyze_requirements",
+      "details": "Сформирован профиль задачи: language=ru, domain=technical, max_context_length=8192, sessions=3, privacy_required=True. Оборудование: GPU=NVIDIA GeForce RTX 4090, VRAM=24.0 ГБ.",
+      "updated_keys": [],
+      "candidates_count": 0,
+      "timestamp": "2026-11-26T01:03:40.607515+00:00"
+    },
+    {
+      "agent": "ModelResearcher",
+      "from_node": "",
+      "to_node": "",
+      "step": "kb_status_check",
+      "details": "Единая локальная БЗ активна (всего моделей: 225; обновление HF Hub: 2026-11-23T23:20:22.609022+00:00)",
+      "updated_keys": [],
+      "candidates_count": 225,
+      "timestamp": "2026-11-26T01:03:40.702411+00:00"
+    },
+    {
+      "agent": "ModelResearcher",
+      "from_node": "",
+      "to_node": "",
+      "step": "kb_search:llm",
+      "details": "БЗ: для роли 'llm' отобрано 30 кандидатов (lang=ru, min_ctx=8192)",
+      "updated_keys": [],
+      "candidates_count": 30,
+      "timestamp": "2026-11-26T01:03:40.702431+00:00"
+    },
+    {
+      "agent": "ModelResearcher",
+      "from_node": "",
+      "to_node": "",
+      "step": "kb_search:embedding",
+      "details": "БЗ: для роли 'embedding' отобрано 14 кандидатов (lang=ru, min_ctx=8192)",
+      "updated_keys": [],
+      "candidates_count": 14,
+      "timestamp": "2026-11-26T01:03:40.702435+00:00"
+    },
+    {
+      "agent": "ModelResearcher",
+      "from_node": "",
+      "to_node": "",
+      "step": "kb_search:reranker",
+      "details": "БЗ: для роли 'reranker' отобрано 10 кандидатов (lang=ru, min_ctx=512)",
+      "updated_keys": [],
+      "candidates_count": 10,
+      "timestamp": "2026-11-26T01:03:40.702438+00:00"
+    },
+    {
+      "agent": "ModelResearcher",
+      "from_node": "",
+      "to_node": "",
+      "step": "pipeline_integrity_check",
+      "details": "Контур RAG жизнеспособен! Отобрано из актуальной БЗ: LLM=30, Emb=14, Rerank=10.",
+      "updated_keys": [],
+      "candidates_count": 54,
+      "timestamp": "2026-11-26T01:03:40.702441+00:00"
+    },
+    {
+      "agent": "ModelSelector",
+      "from_node": "",
+      "to_node": "",
+      "step": "rank_combinations_deterministic",
+      "details": "Сформировано 2 комплектов (детерминированный отбор) из 675 допустимых.",
+      "updated_keys": [],
+      "candidates_count": 675,
+      "timestamp": "2026-11-26T01:03:40.719768+00:00"
+    },
+    {
+      "agent": "inference_configurator",
+      "from_node": "",
+      "to_node": "",
+      "step": "started",
+      "details": "status=running",
+      "updated_keys": [],
+      "candidates_count": 2,
+      "timestamp": "2026-11-26T01:03:40.721122+00:00"
+    },
+    {
+      "agent": "inference_configurator",
+      "from_node": "",
+      "to_node": "",
+      "step": "finished",
+      "details": "status=success, variants=26, primary=Economic_Memory|llama.cpp|fp16|cpu.cpu.cpu|context=8192|parallel=3",
+      "updated_keys": [],
+      "candidates_count": 26,
+      "timestamp": "2026-11-26T01:03:40.725753+00:00"
+    },
+    {
+      "agent": "ReflectionAgent",
+      "from_node": "",
+      "to_node": "",
+      "step": "categorize_solution",
+      "details": "Категоризация завершена: rag_ru_technical | 1xgpu_24gb_cpu_offload",
+      "updated_keys": [],
+      "candidates_count": 3,
+      "timestamp": "2026-11-26T01:03:40.727664+00:00"
+    },
+    {
+      "agent": "ReflectionAgent",
+      "from_node": "",
+      "to_node": "",
+      "step": "store_ostis_experience",
+      "details": "Запись сохранена в БЗ OSTIS (sc_addr_67). Статус: hypothesis, гипотез зафиксировано: 12.",
+      "updated_keys": [],
+      "candidates_count": 3,
+      "timestamp": "2026-11-26T01:03:40.730571+00:00"
+    }
+  ],
+  "errors": []
+}
